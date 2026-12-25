@@ -29,6 +29,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         main { background: radial-gradient(900px 520px at 100% 0, #e3cdf7 0%, rgba(255,255,255,0) 100%) no-repeat }
         .violett { background: linear-gradient(120deg, #4d0880 0%, #7a0fc4 100%) }
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
+        /* Dritte Kachel auf dem Handy über die ganze Breite */
+        @media (max-width: 767px) { .grid-cols-2.md\:grid-cols-3 > :nth-child(3):last-child { grid-column: 1 / -1 } }
         /* Offenes Menü lässt sich scrollen */
         #mobile-menu { max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px); overflow-y: auto; overscroll-behavior: contain }
         /* Handy: Einstieg und Abschnittstitel mittig, Fliesstext linksbündig */

@@ -255,7 +255,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
             outline: 1px solid rgba(139, 127, 156, 0.25)
         }
         /* Projekte: Webseiten im Fenster und auf dem Handy, blättern per Hover oder Knopf */
-        .projekt { position: relative; padding: 0 0 34px; --h: 400px; --m: 270px }
+        .projekt { scroll-margin-top: 84px; position: relative; padding: 0 0 34px; --h: 400px; --m: 270px }
         .projekt .bild { overflow: hidden }
         .projekt img { width: 100%; height: auto; display: block; transition: transform 1.2s ease }
         .fenster { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(60,0,110,.22); width: 94% }
@@ -513,7 +513,8 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 <script>
 document.querySelectorAll('[data-projekt]').forEach(function(b){
   b.addEventListener('click',function(){
-    const an=document.getElementById(b.dataset.projekt).classList.toggle('laeuft');
+    const p=document.getElementById(b.dataset.projekt), an=p.classList.toggle('laeuft');
+    if(p.getBoundingClientRect().top<70) p.scrollIntoView({block:'start'});
     b.setAttribute('aria-pressed',an);
     b.children[0].textContent=an?'vertical_align_top':'play_arrow';
     b.children[1].textContent=an?'Zurück nach oben':'Seite durchblättern';
