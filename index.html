@@ -289,13 +289,22 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         @media (max-width: 767px) { main > section > div[class] { padding-left: 1.25rem; padding-right: 2.75rem } }
         @media (min-width: 768px) and (max-width: 1399px) { main > section > div[class] { padding-right: 4rem } }
     </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4JPXQW6BV8"></script>
+<!-- Google Analytics: lädt erst nach Zustimmung im Cookie-Hinweis -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+function ladeAnalytics(){
+  if (window.analyticsGeladen) return;
+  window.analyticsGeladen = true;
   gtag('js', new Date());
   gtag('config', 'G-4JPXQW6BV8');
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4JPXQW6BV8';
+  document.head.appendChild(s);
+}
+function leseZustimmung(){ try { return localStorage.getItem('analytics-consent'); } catch (e) { return null; } }
+if (leseZustimmung() === 'accepted') ladeAnalytics();
 </script>
 </head>
 <body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-x-hidden">
@@ -454,7 +463,7 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">1:1</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Direkt mit Rico</div></div>
 </div>
 <div class="swipe md:grid-cols-3">
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Bewährte E-Commerce-Expertise</h3><p class="text-on-surface-variant text-sm leading-relaxed">Über 4 Jahre Praxis als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Bewährte E-Commerce-Expertise</h3><p class="text-on-surface-variant text-sm leading-relaxed">5 Jahre Praxis als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">monitoring</span></div><h3 class="text-lg font-bold font-headline mb-2">Resultate statt Berichte</h3><p class="text-on-surface-variant text-sm leading-relaxed">Ich messe mich an Deinem Umsatz, nicht an Präsentationen. Meine KPIs sind mit Deinem Erfolg verknüpft.</p></div>
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><h3 class="text-lg font-bold font-headline mb-2">Shopify-Expertise und Know-how</h3><p class="text-on-surface-variant text-sm leading-relaxed">Shopify ist meine Kernkompetenz, kombiniert mit AI-Tools und Automationen für echten Mehrwert.</p></div>
 </div>
@@ -606,7 +615,7 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 </div>
 <ul class="mt-5 space-y-2 font-bold text-sm md:text-base">
 <li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>E-Commerce Spezialist mit eidg. Fachausweis</li>
-<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Über 4 Jahre Praxis als E-Commerce Manager</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>5 Jahre Praxis als E-Commerce Manager</li>
 <li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Detailhandelsfachmann EFZ</li>
 </ul>
 <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-7">
@@ -683,6 +692,7 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <div class="flex flex-wrap justify-center gap-6 font-['Manrope'] text-sm">
 <a class="text-on-surface-variant hover:text-primary transition-opacity" href="/datenschutz/">Datenschutz</a>
 <button onclick="document.getElementById('impressum-modal').classList.remove('hidden');document.getElementById('impressum-modal').classList.add('flex');" class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer bg-transparent border-0 font-['Manrope'] text-sm p-0">Impressum</button>
+<button onclick="zeigeCookieHinweis()" class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer bg-transparent border-0 font-['Manrope'] text-sm p-0">Cookies</button>
 <a class="text-on-surface-variant hover:text-primary transition-opacity" href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener">LinkedIn</a>
 <a class="text-on-surface-variant hover:text-primary transition-opacity" href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener">Instagram</a>
 </div>
@@ -698,36 +708,28 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 new IntersectionObserver(function(e){const c=document.getElementById('mobile-cta'),v=e[0].isIntersecting;c.classList.toggle('opacity-0',v);c.classList.toggle('invisible',v);},{rootMargin:'0px 0px -25% 0px'}).observe(document.getElementById('anfrage'));
 </script>
 <!-- Cookie Banner -->
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[200] md:bottom-6 md:left-6 md:right-auto md:max-w-md bg-white/95 backdrop-blur-xl border-t border-outline-variant/30 md:border md:rounded-xl p-6 shadow-2xl" style="display:none;">
-  <p class="text-sm text-on-surface-variant leading-relaxed mb-4">
-    Diese Webseite verwendet Cookies, um die Nutzererfahrung zu verbessern. Mit der Nutzung stimmst Du unserer 
-    <a href="/datenschutz/" class="text-primary underline hover:opacity-80">Datenschutzrichtlinie</a> zu.
-  </p>
+<div id="cookie-banner" role="region" aria-label="Cookie-Hinweis" class="fixed bottom-0 left-0 right-0 z-[200] md:bottom-6 md:left-6 md:right-auto md:max-w-md bg-white border-t border-outline-variant/30 md:border md:rounded-xl p-6 shadow-2xl" style="display:none;">
+  <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Darf ich mit Google Analytics messen, wie diese Webseite genutzt wird? Das startet nur, wenn Du zustimmst. Mehr dazu in der <a href="/datenschutz/" class="text-primary underline hover:opacity-80">Datenschutzerklärung</a>.</p>
   <div class="flex flex-col sm:flex-row gap-3">
-    <button onclick="acceptCookies()" class="kinetic-gradient text-white font-bold px-6 py-2.5 rounded-full text-sm flex-1 active:scale-95 transition-all">
-      Alle akzeptieren
-    </button>
-    <button onclick="declineCookies()" class="bg-surface-container-high text-on-surface-variant font-bold px-6 py-2.5 rounded-full text-sm flex-1 hover:bg-surface-container-highest transition-all">
-      Nur notwendige
-    </button>
+    <button onclick="setzeZustimmung('accepted')" class="kinetic-gradient text-white font-bold px-6 py-2.5 rounded-full text-sm flex-1">Zustimmen</button>
+    <button onclick="setzeZustimmung('declined')" class="bg-surface-container-high text-on-surface font-bold px-6 py-2.5 rounded-full text-sm flex-1">Nur notwendige</button>
   </div>
 </div>
 <script>
-  function showCookieBanner() {
-    if (!localStorage.getItem('cookie-consent')) {
-      setTimeout(function() {
-        document.getElementById('cookie-banner').style.display = 'block';
-      }, 1500);
-    }
-  }
-  function acceptCookies() {
-    localStorage.setItem('cookie-consent', 'accepted');
-    document.getElementById('cookie-banner').style.display = 'none';
-  }
-  function declineCookies() {
-    localStorage.setItem('cookie-consent', 'declined');
-    document.getElementById('cookie-banner').style.display = 'none';
-  }
-  window.addEventListener('DOMContentLoaded', showCookieBanner);
+function zeigeCookieHinweis(){ document.getElementById('cookie-banner').style.display = 'block'; }
+function setzeZustimmung(wahl){
+  var vorher = leseZustimmung();
+  try { localStorage.setItem('analytics-consent', wahl); } catch (e) {}
+  document.getElementById('cookie-banner').style.display = 'none';
+  if (wahl === 'accepted') { ladeAnalytics(); return; }
+  /* Ablehnung oder Widerruf: Analytics-Cookies löschen */
+  var d = location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').forEach(function(c){
+    var n = c.split('=')[0].trim();
+    if (n.indexOf('_ga') === 0) ['', '; domain=' + d, '; domain=.' + d].forEach(function(z){ document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + z; });
+  });
+  if (vorher === 'accepted') location.reload();
+}
+if (!leseZustimmung()) setTimeout(zeigeCookieHinweis, 1500);
 </script>
 </body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="dark" lang="de">
+<html lang="de">
 <head>
 <meta charset="utf-8"/>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
@@ -21,145 +21,111 @@
 <meta property="og:title" content="AI-Tools & Automationen für Onlineshops | e-commotion.ch"/><meta property="og:description" content="AI-Tools gezielt einsetzen und Zeit sparen. ChatGPT, Automationen und Workflows für Schweizer Onlineshops. Rico Thalparpan zeigt was wirklich funktioniert."/>
 <meta property="og:locale" content="de_CH"/><meta property="og:site_name" content="e-commotion.ch"/>
 <script id="tailwind-config">
-tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface":"#fafdfe","outline-variant":"#45494a","surface":"#0b0f10","surface-container-low":"#101415","surface-container":"#161a1c","surface-container-lowest":"#000000","background":"#0b0f10","on-surface-variant":"#a8acad","surface-container-high":"#1b2022","on-primary":"#480079","surface-variant":"#212728","secondary-container":"#41484a","surface-container-highest":"#212728","outline":"#727677","primary":"#cf96ff","primary-container":"#c683ff","on-primary-container":"#37005f","primary-dim":"#a533ff","on-secondary-container":"#cad1d4","on-primary-fixed":"#000000","error":"#ff6e84","secondary-fixed":"#dde4e6","on-secondary":"#4c5355","primary-fixed":"#c683ff"},borderRadius:{"DEFAULT":"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},fontFamily:{headline:["Plus Jakarta Sans"],body:["Manrope"],label:["Inter"]}}}}
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","background":"#ffffff","surface-container-lowest":"#f7f4fb","surface-container-low":"#f7f4fb","surface-container":"#ffffff","surface-container-high":"#f1eaf9","surface-container-highest":"#ffffff","surface-variant":"#f7f4fb","on-surface":"#17131f","on-surface-variant":"#5b5566","outline":"#8b7f9c","outline-variant":"#8b7f9c","primary":"#7a0fc4","on-primary":"#ffffff","primary-container":"#f1eaf9","on-primary-container":"#37005f","primary-dim":"#5f0a9a","on-primary-fixed":"#ffffff","primary-fixed":"#7a0fc4","secondary":"#5b5566","on-secondary":"#ffffff","secondary-container":"#f1eaf9","on-secondary-container":"#37005f","secondary-fixed":"#f1eaf9","on-secondary-fixed":"#37005f","error":"#b3123a"},borderRadius:{"DEFAULT":"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},fontFamily:{headline:["Plus Jakarta Sans"],body:["Manrope"],label:["Inter"]}}}}
 </script>
-<style>.kinetic-gradient{background:linear-gradient(135deg,#a533ff 0%,#cf96ff 100%)}.ghost-border{outline:1px solid rgba(69,73,74,0.15)}.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24}</style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4JPXQW6BV8"></script>
+<style>.kinetic-gradient, button.kinetic-gradient[class]{background:linear-gradient(135deg, #7a0fc4 0%, #9a2be8 100%)}.ghost-border{outline:1px solid rgba(139,127,156,.25)}.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24}
+        main { background: radial-gradient(900px 520px at 100% 0, #e3cdf7 0%, rgba(255,255,255,0) 100%) no-repeat }
+        .violett { background: linear-gradient(120deg, #4d0880 0%, #7a0fc4 100%) }
+        :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
+        /* Platz für die fixe Kontaktleiste rechts */
+        @media (max-width: 767px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 1.25rem; padding-right: 2.75rem } }
+        @media (min-width: 768px) and (max-width: 1399px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-right: 4rem } }
+    </style>
+<!-- Google Analytics: lädt erst nach Zustimmung im Cookie-Hinweis -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+function ladeAnalytics(){
+  if (window.analyticsGeladen) return;
+  window.analyticsGeladen = true;
   gtag('js', new Date());
   gtag('config', 'G-4JPXQW6BV8');
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4JPXQW6BV8';
+  document.head.appendChild(s);
+}
+function leseZustimmung(){ try { return localStorage.getItem('analytics-consent'); } catch (e) { return null; } }
+if (leseZustimmung() === 'accepted') ladeAnalytics();
 </script>
 </head>
 <body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-x-hidden"><!-- Nav -->
-<nav class="fixed top-0 w-full z-50 bg-[#0b0f10]/80 backdrop-blur-xl border-b border-outline-variant/10">
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-outline-variant/10">
 <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
-<a href="/" class="text-xl font-bold tracking-tighter text-[#fafdfe] font-headline">e-commotion.ch</a>
-<div class="hidden md:flex items-center space-x-8 font-headline tracking-tight"><a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors duration-300" href="/">Home</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors duration-300" href="/projekte/">Projekte</a>
-<div class="relative" id="nav-dropdown-wrapper"><button class="text-[#cf96ff] font-bold transition-colors duration-300 flex items-center gap-1 font-headline tracking-tight" onclick="toggleDropdown()" id="nav-dropdown-btn">Dienstleistungen <span class="material-symbols-outlined" style="font-size:16px">expand_more</span></button><div id="nav-dropdown" class="absolute top-full left-0 mt-2 w-72 bg-[#0b0f10] border border-outline-variant/30 rounded-xl p-2 shadow-xl z-50 hidden"><a href="/leistungen/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">Alle Dienstleistungen</a>
-<a href="/seo/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">SEO-Optimierung</a>
-<a href="/geo/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">GEO-Optimierung</a>
-<a href="/conversion-rate-optimierung/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">Conversion-Optimierung</a>
-<a href="/ux-ui/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">UX/UI Design</a>
-<a href="/webseiten-erstellen/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">Webseiten & Onlineshop erstellen</a>
-<a href="/kundenbindung/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">Kundenbindung & Retention</a>
-<a href="/ai-tools/" class="block px-4 py-2.5 text-sm text-[#cf96ff] font-bold rounded-lg transition-colors">AI-Tools & Automationen</a>
-<a href="/social-media/" class="block px-4 py-2.5 text-sm text-[#fafdfe] opacity-70 hover:text-[#cf96ff] hover:opacity-100 rounded-lg transition-colors">Social Media</a></div></div>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors duration-300" href="/ueber/">Über e-commotion</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors duration-300" href="/kontakt/">Kontakt</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors duration-300" href="/faq/">FAQ</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors duration-300" href="/blog/">Blog</a></div>
+<a href="/" class="whitespace-nowrap text-xl font-bold tracking-tighter text-on-surface font-headline">e-commotion.ch</a>
+<div class="hidden lg:flex items-center whitespace-nowrap text-sm xl:text-base space-x-5 xl:space-x-8 font-headline tracking-tight"><a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/projekte/">Projekte</a>
+<div class="relative" id="nav-dropdown-wrapper"><button class="text-primary font-bold transition-colors duration-300 flex items-center gap-1 font-headline tracking-tight" onclick="toggleDropdown()" id="nav-dropdown-btn">Dienstleistungen <span class="material-symbols-outlined" style="font-size:16px">expand_more</span></button><div id="nav-dropdown" class="absolute top-full left-0 mt-2 w-72 bg-white border border-outline-variant/30 rounded-xl p-2 shadow-xl z-50 hidden"><a href="/leistungen/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">Alle Dienstleistungen</a>
+<a href="/seo/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">SEO-Optimierung</a>
+<a href="/geo/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">GEO-Optimierung</a>
+<a href="/conversion-rate-optimierung/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">Conversion-Optimierung</a>
+<a href="/ux-ui/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">UX/UI Design</a>
+<a href="/webseiten-erstellen/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">Webseiten & Onlineshop erstellen</a>
+<a href="/kundenbindung/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">Kundenbindung & Retention</a>
+<a href="/ai-tools/" class="block px-4 py-2.5 text-sm text-primary font-bold rounded-lg transition-colors">AI-Tools & Automationen</a>
+<a href="/social-media/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">Social Media</a></div></div>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/ueber/">Über e-commotion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/kontakt/">Kontakt</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/faq/">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/blog/">Blog</a></div>
 <div class="flex items-center gap-3">
-<a href="/kontakt/" class="hidden md:inline-block kinetic-gradient text-white font-bold px-5 py-2 rounded-full text-sm active:scale-95 transition-all duration-300">KOSTENLOS BERATEN LASSEN</a>
-<button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()" aria-label="Menü öffnen">
-<span class="w-6 h-0.5 bg-[#fafdfe] transition-all duration-300" id="bar1"></span>
-<span class="w-6 h-0.5 bg-[#fafdfe] transition-all duration-300" id="bar2"></span>
-<span class="w-6 h-0.5 bg-[#fafdfe] transition-all duration-300" id="bar3"></span>
+<a href="/kontakt/" class="hidden md:inline-block whitespace-nowrap kinetic-gradient text-white font-bold px-4 xl:px-5 py-2 rounded-full text-xs xl:text-sm active:scale-95 transition-all duration-300">KOSTENLOS BERATEN LASSEN</a>
+<button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()" aria-label="Menü öffnen">
+<span class="w-6 h-0.5 bg-on-surface transition-all duration-300" id="bar1"></span>
+<span class="w-6 h-0.5 bg-on-surface transition-all duration-300" id="bar2"></span>
+<span class="w-6 h-0.5 bg-on-surface transition-all duration-300" id="bar3"></span>
 </button>
 </div>
 </div>
-<div id="mobile-menu" class="hidden md:hidden bg-[#0b0f10] border-t border-outline-variant/10 px-6 py-4 flex flex-col gap-1 font-headline"><a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/10" href="/">Home</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/10" href="/projekte/">Projekte</a>
+<div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-outline-variant/10 px-6 py-4 flex flex-col gap-1 font-headline"><a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/projekte/">Projekte</a>
 <div class="border-b border-outline-variant/10">
 <div class="flex items-center justify-between py-2">
-<a class="text-[#cf96ff] font-bold" href="/leistungen/">Dienstleistungen</a>
+<a class="text-primary font-bold" href="/leistungen/">Dienstleistungen</a>
 <button onclick="toggleMobileLeistungen()" id="mobile-leistungen-btn" class="p-1 text-primary" aria-label="ausklappen">
 <span class="material-symbols-outlined text-lg" id="mobile-leistungen-icon">expand_more</span>
 </button>
 </div>
-<div id="mobile-leistungen-sub" class="hidden flex-col gap-0 pb-2"><a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/leistungen/"><span class="text-primary">↳</span> Alle Dienstleistungen</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/seo/"><span class="text-primary">↳</span> SEO-Optimierung</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/geo/"><span class="text-primary">↳</span> GEO-Optimierung</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/conversion-rate-optimierung/"><span class="text-primary">↳</span> Conversion-Optimierung</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/ux-ui/"><span class="text-primary">↳</span> UX/UI Design</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/webseiten-erstellen/"><span class="text-primary">↳</span> Webseiten & Onlineshop erstellen</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/kundenbindung/"><span class="text-primary">↳</span> Kundenbindung & Retention</a>
-<a class="text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/ai-tools/"><span class="text-primary">↳</span> AI-Tools & Automationen</a>
-<a class="text-[#fafdfe] opacity-60 hover:text-[#cf96ff] transition-colors py-2  pl-4 text-sm flex items-center gap-2" href="/social-media/"><span class="text-primary">↳</span> Social Media</a></div>
+<div id="mobile-leistungen-sub" class="hidden flex-col gap-0 pb-2"><a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/leistungen/"><span class="text-primary">↳</span> Alle Dienstleistungen</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/seo/"><span class="text-primary">↳</span> SEO-Optimierung</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/geo/"><span class="text-primary">↳</span> GEO-Optimierung</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/conversion-rate-optimierung/"><span class="text-primary">↳</span> Conversion-Optimierung</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/ux-ui/"><span class="text-primary">↳</span> UX/UI Design</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/webseiten-erstellen/"><span class="text-primary">↳</span> Webseiten & Onlineshop erstellen</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/kundenbindung/"><span class="text-primary">↳</span> Kundenbindung & Retention</a>
+<a class="text-primary transition-colors py-2 border-b border-outline-variant/5 pl-4 text-sm flex items-center gap-2" href="/ai-tools/"><span class="text-primary">↳</span> AI-Tools & Automationen</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2  pl-4 text-sm flex items-center gap-2" href="/social-media/"><span class="text-primary">↳</span> Social Media</a></div>
 </div>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/10" href="/ueber/">Über e-commotion</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/10" href="/kontakt/">Kontakt</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/10" href="/faq/">FAQ</a>
-<a class="text-[#fafdfe] opacity-70 hover:text-[#cf96ff] transition-colors py-2 border-b border-outline-variant/10" href="/blog/">Blog</a><a href="/kontakt/" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-center mt-4">KOSTENLOS BERATEN LASSEN</a></div>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/ueber/">Über e-commotion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/kontakt/">Kontakt</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/faq/">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/blog/">Blog</a><a href="/kontakt/" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-center mt-4">KOSTENLOS BERATEN LASSEN</a></div>
 </nav>
 <script>
 function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
 function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
 function toggleMobileLeistungen(){const sub=document.getElementById('mobile-leistungen-sub');const icon=document.getElementById('mobile-leistungen-icon');const open=sub.classList.contains('hidden');sub.classList.toggle('hidden');sub.classList.toggle('flex');icon.textContent=open?'expand_less':'expand_more';}
 document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
-function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
-document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
-function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
-document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
-function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
-document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
-function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
-document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
-function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
-document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu(){const menu=document.getElementById('mobile-menu');const b1=document.getElementById('bar1'),b2=document.getElementById('bar2'),b3=document.getElementById('bar3');menu.classList.toggle('hidden');b1.classList.toggle('rotate-45');b1.classList.toggle('translate-y-2');b3.classList.toggle('-rotate-45');b3.classList.toggle('-translate-y-2');b2.classList.toggle('opacity-0');}
-function toggleDropdown(){const dd=document.getElementById('nav-dropdown');dd.classList.toggle('hidden');}
-document.addEventListener('click',function(e){const wrapper=document.getElementById('nav-dropdown-wrapper');if(wrapper&&!wrapper.contains(e.target)){document.getElementById('nav-dropdown').classList.add('hidden');}});
-</script>
-<script>
-function toggleMenu() {
-  const menu = document.getElementById('mobile-menu');
-  const b1 = document.getElementById('bar1'), b2 = document.getElementById('bar2'), b3 = document.getElementById('bar3');
-  menu.classList.toggle('hidden');
-  b1.classList.toggle('rotate-45'); b1.classList.toggle('translate-y-2');
-  b3.classList.toggle('-rotate-45'); b3.classList.toggle('-translate-y-2');
-  b2.classList.toggle('opacity-0');
-}
-function toggleDropdown() {
-  const dd = document.getElementById('nav-dropdown');
-  dd.classList.toggle('hidden');
-}
-document.addEventListener('click', function(e) {
-  const wrapper = document.getElementById('nav-dropdown-wrapper');
-  if (wrapper && !wrapper.contains(e.target)) {
-    document.getElementById('nav-dropdown').classList.add('hidden');
-  }
-});
 </script><!-- Fixed side contacts -->
-<div class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col overflow-hidden rounded-l-xl shadow-2xl">
-<a href="tel:+41763382702" title="+41 76 338 27 02" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
+<div class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col overflow-hidden rounded-l-xl shadow-lg">
+<a href="tel:+41763382702" title="+41 76 338 27 02" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
 <span class="material-symbols-outlined text-lg">call</span>
 </a>
-<a href="mailto:service@e-commotion.ch" title="service@e-commotion.ch" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
+<a href="mailto:service@e-commotion.ch" title="service@e-commotion.ch" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
 <span class="material-symbols-outlined text-lg">mail</span>
 </a>
-<a href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener" title="Instagram" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
+<a href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener" title="Instagram" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
 </a>
-<a href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener" title="LinkedIn" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary">
+<a href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener" title="LinkedIn" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary">
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
 </a>
 </div>
-<main class="pt-32 pb-24">
+<main class="pt-32 ">
 <section class="max-w-7xl mx-auto px-6 md:px-8 mb-8 md:mb-20"><div class="max-w-3xl">
-<h1 class="font-headline text-2xl md:text-5xl font-extrabold tracking-tighter leading-tight mb-4">AI-Tools & Automationen für Onlineshops – weniger Aufwand, mehr Ergebnisse.</h1>
-<p class="text-on-surface-variant text-lg md:text-xl leading-relaxed max-w-2xl mb-8">Die meisten Onlineshop-Betreiber wissen dass AI Zeit sparen kann – aber nicht wie und wo. Wir zeigen Dir welche Tools für Deinen konkreten Alltag wirklich sinnvoll sind und setze sie so auf dass Du sofort davon profitierst.</p>
-<a href="/kontakt/" class="hidden md:inline-flex kinetic-gradient text-on-surface font-bold px-8 py-4 rounded-full inline-flex items-center gap-2 group transition-all">AI-Beratung anfragen<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span></a>
+<h1 class="font-headline text-3xl md:text-5xl font-extrabold tracking-tighter leading-tight mb-4">AI-Tools & Automationen für Onlineshops – weniger Aufwand, mehr Ergebnisse.</h1>
+<p class="text-on-surface-variant text-lg md:text-xl leading-relaxed max-w-2xl mb-8">Die meisten Onlineshop-Betreiber wissen dass AI Zeit sparen kann – aber nicht wie und wo. Ich zeige Dir, welche Tools für Deinen konkreten Alltag wirklich sinnvoll sind, und setze sie so auf, dass Du sofort davon profitierst.</p>
+<a href="/kontakt/" class="hidden md:inline-flex kinetic-gradient text-white font-bold px-8 py-4 rounded-full inline-flex items-center gap-2 group transition-all">AI-Beratung anfragen<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span></a>
 </div></section>
 <section class="max-w-7xl mx-auto px-6 md:px-8 mb-8 md:mb-20"><div class="grid grid-cols-2 md:grid-cols-3 gap-4"><div class="bg-surface-container-highest rounded-xl p-4 md:p-6 text-center border border-outline-variant/30"><div class="text-3xl font-black text-primary font-headline mb-1">80%</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Weniger Schreibzeit</div></div><div class="bg-surface-container-highest rounded-xl p-4 md:p-6 text-center border border-outline-variant/30"><div class="text-3xl font-black text-primary font-headline mb-1">24/7</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">AI-Kundenservice</div></div><div class="bg-surface-container-highest rounded-xl p-4 md:p-6 text-center border border-outline-variant/30"><div class="text-3xl font-black text-primary font-headline mb-1">8</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Optimierte Shops</div></div></div></section>
 <section class="max-w-7xl mx-auto px-6 md:px-8 mb-8 md:mb-20"><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="bg-surface-container rounded-xl p-4 md:p-8 border border-outline-variant/20"><span class="material-symbols-outlined text-primary text-4xl mb-4 block">auto_awesome</span><h2 class="font-headline text-lg md:text-2xl font-bold mb-3">Was AI heute konkret für Deinen Onlineshop leisten kann</h2><p class="text-on-surface-variant leading-relaxed"><strong class='text-on-surface'>Künstliche Intelligenz</strong> kann heute Texte schreiben, Anfragen beantworten, Daten analysieren und Prozesse automatisieren. Der Schlüssel liegt nicht im Tool selbst sondern im richtigen Einsatz – genau dabei helfe ich Dir.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-8 border border-outline-variant/20"><span class="material-symbols-outlined text-primary text-4xl mb-4 block">speed</span><h2 class="font-headline text-lg md:text-2xl font-bold mb-3">Welche Aufgaben Du sofort an AI abgeben kannst</h2><p class="text-on-surface-variant leading-relaxed">Repetitive Aufgaben die täglich Zeit fressen lassen sich mit AI und Automationen grösstenteils abgeben. Das schafft Freiraum für das was wirklich wichtig ist: Dein Business weiterzuentwickeln.</p></div></div></section>
@@ -168,45 +134,81 @@ document.addEventListener('click', function(e) {
 <div class="space-y-4"><div class="bg-surface-container-highest rounded-xl p-4 md:p-6 border border-outline-variant/20 flex items-start gap-4"><span class="material-symbols-outlined text-primary mt-0.5">auto_awesome</span><div><p class="font-semibold text-on-surface mb-1">Weniger Routinearbeit</p><p class="text-on-surface-variant text-sm">Repetitive Aufgaben an AI abgeben und Zeit für Wichtigeres nutzen.</p></div></div><div class="bg-surface-container-highest rounded-xl p-4 md:p-6 border border-outline-variant/20 flex items-start gap-4"><span class="material-symbols-outlined text-primary mt-0.5">speed</span><div><p class="font-semibold text-on-surface mb-1">Schnellere Content-Produktion</p><p class="text-on-surface-variant text-sm">Mit den richtigen AI-Tools entstehen Texte in einem Bruchteil der Zeit.</p></div></div><div class="bg-surface-container-highest rounded-xl p-4 md:p-6 border border-outline-variant/20 flex items-start gap-4"><span class="material-symbols-outlined text-primary mt-0.5">savings</span><div><p class="font-semibold text-on-surface mb-1">Kosten sparen</p><p class="text-on-surface-variant text-sm">Viele Aufgaben lassen sich heute mit AI lösen statt externe Dienstleister zu beauftragen.</p></div></div></div></div></section>
 <section class="max-w-7xl mx-auto px-6 md:px-8 mb-8 md:mb-20"><h2 class="font-headline text-xl md:text-3xl font-extrabold tracking-tight mb-3">AI-Tools für Onlineshops – konkrete Anwendungen und Zeitersparnis</h2><p class="text-on-surface-variant mb-6">Konkrete Anwendungsfälle und ihr Potenzial für Deinen Alltag.</p><div class="overflow-x-auto rounded-xl border border-outline-variant/20"><table class="w-full text-sm"><caption class="text-xs text-on-surface-variant font-label mb-3 text-left px-1">AI-Tools im E-Commerce-Einsatz – Anwendungsbeispiele und Zeitersparnis-Potenzial</caption><thead><tr class="bg-surface-container-highest border-b border-outline-variant/20"><th class="text-left px-5 py-3 font-headline font-bold text-on-surface text-sm">AI-Tool / Einsatz</th><th class="text-left px-5 py-3 font-headline font-bold text-on-surface text-sm">Konkrete Anwendung</th><th class="text-left px-5 py-3 font-headline font-bold text-on-surface text-sm">Zeitersparnis</th></tr></thead><tbody><tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors"><td class="px-5 py-3 text-on-surface-variant text-sm">ChatGPT / Claude</td><td class="px-5 py-3 text-on-surface-variant text-sm">Produktbeschreibungen, E-Mails, FAQs erstellen</td><td class="px-5 py-3 text-on-surface-variant text-sm">Bis zu 80% weniger Schreibzeit</td></tr><tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors"><td class="px-5 py-3 text-on-surface-variant text-sm">Automationen</td><td class="px-5 py-3 text-on-surface-variant text-sm">Bestellbestätigungen, Follow-ups, Benachrichtigungen</td><td class="px-5 py-3 text-on-surface-variant text-sm">Stunden pro Woche</td></tr><tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors"><td class="px-5 py-3 text-on-surface-variant text-sm">AI-Chatbot</td><td class="px-5 py-3 text-on-surface-variant text-sm">Standardanfragen rund um die Uhr beantworten</td><td class="px-5 py-3 text-on-surface-variant text-sm">Weniger Support-Aufwand</td></tr><tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors"><td class="px-5 py-3 text-on-surface-variant text-sm">Bildgenerierung</td><td class="px-5 py-3 text-on-surface-variant text-sm">Produkt-Mockups, Social-Media-Grafiken erstellen</td><td class="px-5 py-3 text-on-surface-variant text-sm">Tage zu Minuten</td></tr><tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors"><td class="px-5 py-3 text-on-surface-variant text-sm">Prompt-Engineering</td><td class="px-5 py-3 text-on-surface-variant text-sm">Konsistente markenkonforme Texte per Vorlage</td><td class="px-5 py-3 text-on-surface-variant text-sm">Weniger Korrekturen</td></tr><tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors"><td class="px-5 py-3 text-on-surface-variant text-sm">Datenanalyse</td><td class="px-5 py-3 text-on-surface-variant text-sm">Verkaufsdaten auswerten, Trends erkennen</td><td class="px-5 py-3 text-on-surface-variant text-sm">Schnellere Entscheidungen</td></tr></tbody></table></div></section>
 <section class="py-8 md:py-20 bg-surface-container-low"><div class="max-w-7xl mx-auto px-8"><h2 class="font-headline text-xl md:text-3xl font-extrabold tracking-tight mb-3">So starten wir mit AI in Deinem Shop</h2><p class="text-on-surface-variant mb-12 max-w-xl">Praxisnah und direkt auf Deinen Alltag zugeschnitten.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">1</div><h3 class="font-headline font-bold text-lg mb-2">Analyse</h3><p class="text-on-surface-variant text-sm">Ich schaue mir Deinen Alltag an und identifiziere die grössten Zeitfresser.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">2</div><h3 class="font-headline font-bold text-lg mb-2">Tool-Auswahl</h3><p class="text-on-surface-variant text-sm">Ich empfehle die richtigen Tools für Dein Budget und Deine Ziele.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">3</div><h3 class="font-headline font-bold text-lg mb-2">Einrichtung</h3><p class="text-on-surface-variant text-sm">Ich richte die Tools ein und erkläre Dir wie Du sie optimal nutzt.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">4</div><h3 class="font-headline font-bold text-lg mb-2">Support</h3><p class="text-on-surface-variant text-sm">Bei Fragen bin ich da – AI-Nutzung entwickelt sich laufend weiter.</p></div></div></div></section><section class="py-24 relative overflow-hidden"><div class="max-w-4xl mx-auto px-8 text-center relative z-10"><h2 class="text-2xl md:text-5xl font-extrabold font-headline tracking-tighter mb-6">Bereit, AI sinnvoll einzusetzen?</h2><p class="text-lg text-on-surface-variant mb-10 max-w-xl mx-auto">Ich zeige Dir in einem Gespräch welche AI-Tools für Deinen Shop am meisten bringen.</p><a href="/kontakt/" class="kinetic-gradient text-white font-bold px-10 py-4 rounded-full whitespace-nowrap hover:scale-105 active:scale-95 transition-all shadow-2xl inline-block">KOSTENLOSE AI-BERATUNG</a></div><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[400px] kinetic-gradient blur-[180px] opacity-10 rounded-full"></div></section></main><!-- Sticky Mobile CTA -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">1</div><h3 class="font-headline font-bold text-lg mb-2">Analyse</h3><p class="text-on-surface-variant text-sm">Ich schaue mir Deinen Alltag an und identifiziere die grössten Zeitfresser.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">2</div><h3 class="font-headline font-bold text-lg mb-2">Tool-Auswahl</h3><p class="text-on-surface-variant text-sm">Ich empfehle die richtigen Tools für Dein Budget und Deine Ziele.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">3</div><h3 class="font-headline font-bold text-lg mb-2">Einrichtung</h3><p class="text-on-surface-variant text-sm">Ich richte die Tools ein und erkläre Dir wie Du sie optimal nutzt.</p></div><div class="bg-surface-container rounded-xl p-4 md:p-6 border border-outline-variant/20"><div class="w-10 h-10 rounded-full kinetic-gradient flex items-center justify-center text-on-primary font-black font-headline mb-4">4</div><h3 class="font-headline font-bold text-lg mb-2">Support</h3><p class="text-on-surface-variant text-sm">Bei Fragen bin ich da – AI-Nutzung entwickelt sich laufend weiter.</p></div></div></div></section><section class="violett text-white mt-16 py-24 relative overflow-hidden"><div class="max-w-4xl mx-auto px-8 text-center relative z-10"><h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tighter mb-6">Bereit, AI sinnvoll einzusetzen?</h2><p class="text-lg text-white/90 mb-10 max-w-xl mx-auto">Ich zeige Dir in einem Gespräch welche AI-Tools für Deinen Shop am meisten bringen.</p><a href="/kontakt/" class="bg-white text-primary font-bold px-6 md:px-10 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-2xl inline-block">KOSTENLOSE AI-BERATUNG</a></div></section></main><!-- Sticky Mobile CTA -->
 <div class="fixed bottom-6 left-0 right-0 flex justify-center z-40 md:hidden px-6">
 <a href="/kontakt/" class="kinetic-gradient text-white font-bold px-8 py-4 rounded-full text-sm shadow-[0_8px_30px_rgba(141,0,230,0.4)] flex items-center gap-2 active:scale-95 transition-all duration-300">KOSTENLOS BERATEN LASSEN</a></div>
-<div id="impressum-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm"><div class="bg-surface-container-high rounded-xl p-4 md:p-8 max-w-lg w-full mx-4 relative ghost-border overflow-y-auto max-h-[85vh]">
+<!-- Impressum Modal -->
+<div id="impressum-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+<div class="bg-surface-container-high rounded-xl p-4 md:p-8 max-w-lg w-full mx-4 relative ghost-border overflow-y-auto max-h-[85vh]">
 <button onclick="document.getElementById('impressum-modal').classList.add('hidden');document.getElementById('impressum-modal').classList.remove('flex');" class="absolute top-4 right-4 text-on-surface-variant hover:text-primary transition-colors">
 <span class="material-symbols-outlined">close</span>
 </button>
 <p class="font-headline text-lg md:text-2xl font-bold mb-6">Impressum</p>
 <div class="space-y-4 text-on-surface-variant font-body text-sm leading-relaxed">
+
 <div>
-<p class="text-on-surface font-semibold text-base mb-1">Angaben gemäss Art. 13 ZGB</p>
+<p class="text-on-surface font-semibold text-base mb-1">Angaben zum Anbieter</p>
 <p class="text-on-surface font-semibold">Rico Thalparpan</p>
-<p>e-commotion</p><p>Metzgerweg 12</p><p>8906 Bonstetten</p><p>Schweiz</p>
+<p>e-commotion</p>
+<p>Metzgerweg 12</p>
+<p>8906 Bonstetten</p>
+<p>Schweiz</p>
 </div>
+
 <div>
 <p class="text-on-surface font-semibold mb-1">Kontakt</p>
 <p>Telefon: <a href="tel:+41763382702" class="text-primary hover:underline">+41 76 338 27 02</a></p>
 <p>E-Mail: <a href="mailto:service@e-commotion.ch" class="text-primary hover:underline">service@e-commotion.ch</a></p>
 <p>Website: <a href="https://www.e-commotion.ch" class="text-primary hover:underline">www.e-commotion.ch</a></p>
 </div>
+
 <div>
 <p class="text-on-surface font-semibold mb-1">Unternehmensform</p>
-<p>Einzelunternehmen · Nicht im Handelsregister eingetragen (Umsatz unter CHF 100'000)</p>
+<p>Einzelunternehmen</p>
+<p>Nicht im Handelsregister eingetragen (Umsatz unter CHF 100'000)</p>
 </div>
+
 <div>
 <p class="text-on-surface font-semibold mb-1">Tätigkeitsbereich</p>
-<p>E-Commerce Beratung, SEO & GEO-Optimierung, Webseiten- und Onlineshop-Erstellung sowie digitales Marketing für Schweizer Unternehmen.</p>
+<p>E-Commerce Beratung, SEO & GEO-Optimierung, Webseiten- und Onlineshop-Erstellung, Conversion-Optimierung sowie digitales Marketing für Schweizer Unternehmen.</p>
 </div>
+
 <div>
 <p class="text-on-surface font-semibold mb-1">Haftungsausschluss</p>
-<p>Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für Richtigkeit und Aktualität kann keine Gewähr übernommen werden. Für externe Links sind ausschliesslich deren Betreiber verantwortlich.</p>
+<p>Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden. Diese Website enthält Links zu externen Seiten – für deren Inhalte sind ausschliesslich deren Betreiber verantwortlich.</p>
 </div>
+
 <div>
 <p class="text-on-surface font-semibold mb-1">Urheberrecht</p>
-<p>Die Inhalte unterliegen dem schweizerischen Urheberrecht. Jede Verwertung bedarf der schriftlichen Zustimmung von Rico Thalparpan.</p>
+<p>Die auf dieser Website veröffentlichten Inhalte unterliegen dem schweizerischen Urheberrecht. Jede Verwertung bedarf der vorherigen schriftlichen Zustimmung von Rico Thalparpan.</p>
+</div>
+
 </div>
 </div>
 </div>
+<footer class="bg-white w-full py-10 px-6 pb-24 md:pb-10 border-t border-outline-variant/10"><div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"><div class="flex flex-col items-center md:items-start gap-1"><a href="/" class="text-lg font-black text-on-surface font-headline">e-commotion.ch</a><p class="text-on-surface-variant text-xs">© 2026 e-commotion.ch · Alle Rechte vorbehalten · Schweiz</p></div><div class="flex flex-wrap justify-center gap-6 text-sm"><a class="text-on-surface-variant hover:text-primary transition-opacity" href="/datenschutz/">Datenschutz</a><button onclick="document.getElementById('impressum-modal').classList.remove('hidden');document.getElementById('impressum-modal').classList.add('flex');" class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer bg-transparent border-0 text-sm p-0">Impressum</button>
+<button onclick="zeigeCookieHinweis()" class="text-on-surface-variant hover:text-primary transition-opacity cursor-pointer bg-transparent border-0 text-sm p-0">Cookies</button><a class="text-on-surface-variant hover:text-primary transition-opacity" href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener">LinkedIn</a><a class="text-on-surface-variant hover:text-primary transition-opacity" href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener">Instagram</a></div></div><p class="text-[10px] text-surface-container-low opacity-0 select-none" aria-hidden="true">Zuletzt aktualisiert: April 2026 · e-commotion.ch · Zürich, Schweiz</p></footer>
+<div id="cookie-banner" role="region" aria-label="Cookie-Hinweis" class="fixed bottom-0 left-0 right-0 z-[200] md:bottom-6 md:left-6 md:right-auto md:max-w-md bg-white border-t border-outline-variant/30 md:border md:rounded-xl p-6 shadow-2xl" style="display:none;">
+  <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Darf ich mit Google Analytics messen, wie diese Webseite genutzt wird? Das startet nur, wenn Du zustimmst. Mehr dazu in der <a href="/datenschutz/" class="text-primary underline hover:opacity-80">Datenschutzerklärung</a>.</p>
+  <div class="flex flex-col sm:flex-row gap-3">
+    <button onclick="setzeZustimmung('accepted')" class="kinetic-gradient text-white font-bold px-6 py-2.5 rounded-full text-sm flex-1">Zustimmen</button>
+    <button onclick="setzeZustimmung('declined')" class="bg-surface-container-high text-on-surface font-bold px-6 py-2.5 rounded-full text-sm flex-1">Nur notwendige</button>
+  </div>
 </div>
-<footer class="bg-[#0b0f10] w-full py-10 px-6 pb-24 md:pb-10 border-t border-outline-variant/10"><div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"><div class="flex flex-col items-center md:items-start gap-1"><a href="/" class="text-lg font-black text-[#fafdfe] font-headline">e-commotion.ch</a><p class="text-[#fafdfe] opacity-40 text-xs">© 2026 e-commotion.ch · Alle Rechte vorbehalten · Schweiz</p></div><div class="flex flex-wrap justify-center gap-6 text-sm"><a class="text-[#fafdfe] opacity-50 hover:text-[#cf96ff] hover:opacity-100 transition-opacity" href="/datenschutz/">Datenschutz</a><button onclick="document.getElementById('impressum-modal').classList.remove('hidden');document.getElementById('impressum-modal').classList.add('flex');" class="text-[#fafdfe] opacity-50 hover:text-[#cf96ff] hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-0 text-sm p-0">Impressum</button><a class="text-[#fafdfe] opacity-50 hover:text-[#cf96ff] hover:opacity-100 transition-opacity" href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener">LinkedIn</a><a class="text-[#fafdfe] opacity-50 hover:text-[#cf96ff] hover:opacity-100 transition-opacity" href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener">Instagram</a></div></div><p class="text-[10px] text-surface-container-low opacity-0 select-none" aria-hidden="true">Zuletzt aktualisiert: April 2026 · e-commotion.ch · Zürich, Schweiz</p></footer>
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[200] md:bottom-6 md:left-6 md:right-auto md:max-w-md bg-[#0b0f10]/95 backdrop-blur-xl border-t border-outline-variant/30 md:border md:rounded-xl p-6 shadow-2xl" style="display:none;"><p class="text-sm text-on-surface-variant leading-relaxed mb-4">Diese Webseite verwendet Cookies. Mit der Nutzung stimmst Du unserer <a href="/datenschutz/" class="text-primary underline">Datenschutzrichtlinie</a> zu.</p><div class="flex flex-col sm:flex-row gap-3"><button onclick="acceptCookies()" class="kinetic-gradient text-on-surface font-bold px-6 py-2.5 rounded-full text-sm flex-1">Alle akzeptieren</button><button onclick="declineCookies()" class="bg-surface-container-high text-on-surface-variant font-bold px-6 py-2.5 rounded-full text-sm flex-1">Nur notwendige</button></div></div>
-<script>function showCookieBanner(){if(!localStorage.getItem('cookie-consent')){setTimeout(function(){document.getElementById('cookie-banner').style.display='block';},1500);}}function acceptCookies(){localStorage.setItem('cookie-consent','accepted');document.getElementById('cookie-banner').style.display='none';}function declineCookies(){localStorage.setItem('cookie-consent','declined');document.getElementById('cookie-banner').style.display='none';}window.addEventListener('DOMContentLoaded',showCookieBanner);</script></body></html>
+<script>
+function zeigeCookieHinweis(){ document.getElementById('cookie-banner').style.display = 'block'; }
+function setzeZustimmung(wahl){
+  var vorher = leseZustimmung();
+  try { localStorage.setItem('analytics-consent', wahl); } catch (e) {}
+  document.getElementById('cookie-banner').style.display = 'none';
+  if (wahl === 'accepted') { ladeAnalytics(); return; }
+  /* Ablehnung oder Widerruf: Analytics-Cookies löschen */
+  var d = location.hostname.replace(/^www\./, '');
+  document.cookie.split(';').forEach(function(c){
+    var n = c.split('=')[0].trim();
+    if (n.indexOf('_ga') === 0) ['', '; domain=' + d, '; domain=.' + d].forEach(function(z){ document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + z; });
+  });
+  if (vorher === 'accepted') location.reload();
+}
+if (!leseZustimmung()) setTimeout(zeigeCookieHinweis, 1500);
+</script></body></html>
