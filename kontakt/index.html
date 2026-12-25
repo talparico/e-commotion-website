@@ -54,9 +54,17 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         main { background: radial-gradient(900px 520px at 100% 0, #e3cdf7 0%, rgba(255,255,255,0) 100%) no-repeat }
         .violett { background: linear-gradient(120deg, #4d0880 0%, #7a0fc4 100%) }
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
+        /* Offenes Menü lässt sich scrollen */
+        #mobile-menu { max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px); overflow-y: auto; overscroll-behavior: contain }
+        /* Handy: Einstieg und Abschnittstitel mittig, Fliesstext linksbündig */
+        @media (max-width: 767px) {
+            main > section:first-of-type, main > section > h2, main > section > div > h2, main > section > h2 + p, main > section > div > h2 + p { text-align: center }
+            main > section:first-of-type img { margin-left: auto; margin-right: auto }
+            main > section:first-of-type .flex { justify-content: center }
+        }
         /* Platz für die fixe Kontaktleiste rechts */
-        @media (max-width: 767px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 1.25rem; padding-right: 2.75rem } }
-        @media (min-width: 768px) and (max-width: 1399px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-right: 4rem } }
+        @media (max-width: 767px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 2rem; padding-right: 2rem } }
+        @media (min-width: 768px) and (max-width: 1399px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 3.5rem; padding-right: 3.5rem } }
     </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie läuft eine Zusammenarbeit mit e-commotion ab?","acceptedAnswer":{"@type":"Answer","text":"Wir starten mit einem kostenlosen Erstgespräch. Ich lerne Deinen Shop und Deine Ziele kennen und mache Dir ein konkretes Angebot. Danach arbeiten wir direkt zusammen – ohne Umwege."}},{"@type":"Question","name":"Wie schnell antwortet Rico auf Anfragen?","acceptedAnswer":{"@type":"Answer","text":"Ich antworte innerhalb von 24 Stunden auf alle Anfragen – in der Regel noch am gleichen Tag."}},{"@type":"Question","name":"Für wen eignet sich e-commotion?","acceptedAnswer":{"@type":"Answer","text":"Für Schweizer KMU und Onlineshops die wachsen wollen. Egal ob frisch gestartet oder bereits etabliert – ich helfe dort wo der grösste Hebel liegt."}},{"@type":"Question","name":"Was kostet eine Beratung?","acceptedAnswer":{"@type":"Answer","text":"Das Erstgespräch ist kostenlos und unverbindlich. Danach erstelle ich ein individuelles Angebot das zu Deinem Projekt und Budget passt."}}]}</script>
 <!-- Google Analytics: lädt erst nach Zustimmung im Cookie-Hinweis -->
@@ -236,14 +244,26 @@ document.getElementById('contact-form').addEventListener('submit',async function
 });
 </script>
 
-<!-- Map: Bonstetten -->
-<div class="rounded-2xl overflow-hidden h-56 md:h-72 ghost-border">
-<iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2720.5!2d8.4586!3d47.3289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479008f4c1a4a0a1%3A0x1234567890abcdef!2sBonstetten%2C%20Switzerland!5e0!3m2!1sde!2sch!4v1712674800000!5m2!1sde!2sch"
-  width="100%" height="100%" style="border:0; filter: grayscale(20%) invert(85%) hue-rotate(180deg) brightness(0.9);"
-  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-</iframe>
+<!-- Karte Region Zürich: lädt erst nach Klick von Google -->
+<div id="karte" class="rounded-2xl overflow-hidden min-h-[16rem] md:min-h-[20rem] border border-outline-variant/20 bg-surface-container-low flex flex-col items-center justify-center text-center gap-4 p-6">
+<span class="material-symbols-outlined text-primary text-4xl" aria-hidden="true">location_on</span>
+<div><h2 class="font-headline font-extrabold text-xl mb-1">Region Zürich</h2>
+<p class="text-on-surface-variant text-sm max-w-md">Ich arbeite von Bonstetten aus für Kundinnen und Kunden in der ganzen Schweiz. Mit dem Laden der Karte werden Daten an Google übermittelt. <a href="/datenschutz/" class="text-primary underline">Datenschutz</a></p></div>
+<div class="flex flex-wrap justify-center gap-3">
+<button type="button" onclick="ladeKarte()" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">Karte laden</button>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%BCrich" target="_blank" rel="noopener" class="bg-white text-primary border border-primary/40 hover:border-primary transition-colors font-bold px-6 py-3 rounded-full text-sm">In Google Maps öffnen</a>
 </div>
+</div>
+<script>
+function ladeKarte(){
+  const k=document.getElementById('karte'), f=document.createElement('iframe');
+  f.title='Karte der Region Zürich';
+  f.src='https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d120000!2d8.5417!3d47.3769!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sde!2sch';
+  f.className='w-full h-72 md:h-80'; f.style.border='0'; f.allowFullscreen=true;
+  f.referrerPolicy='no-referrer-when-downgrade';
+  k.className='rounded-2xl overflow-hidden border border-outline-variant/20'; k.replaceChildren(f);
+}
+</script>
 
 </div>
 

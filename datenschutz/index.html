@@ -31,9 +31,11 @@
         main { background: radial-gradient(900px 520px at 100% 0, #e3cdf7 0%, rgba(255,255,255,0) 100%) no-repeat }
         .violett { background: linear-gradient(120deg, #4d0880 0%, #7a0fc4 100%) }
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
+        /* Offenes Menü lässt sich scrollen */
+        #mobile-menu { max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px); overflow-y: auto; overscroll-behavior: contain }
         /* Platz für die fixe Kontaktleiste rechts */
-        @media (max-width: 767px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 1.25rem; padding-right: 2.75rem } }
-        @media (min-width: 768px) and (max-width: 1399px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-right: 4rem } }
+        @media (max-width: 767px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 2rem; padding-right: 2rem } }
+        @media (min-width: 768px) and (max-width: 1399px) { main[class*="px-"], main > div[class*="px-"], main > article > div[class*="px-"], main > section[class*="px-"], main > section:not([class*="px-"]) > div[class] { padding-left: 3.5rem; padding-right: 3.5rem } }
     </style>
 <!-- Google Analytics: lädt erst nach Zustimmung im Cookie-Hinweis -->
 <script>
@@ -162,8 +164,8 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
       <h2 class="font-headline text-xl font-bold text-on-surface mb-4">3. Welche Daten werden bearbeitet?</h2>
       <p class="mb-4">Beim Besuch dieser Website werden folgende Kategorien von Personendaten bearbeitet:</p>
       <ul class="space-y-3">
-        <li class="flex items-start gap-3"><span class="text-primary mt-1">→</span><div><strong class="text-on-surface">Kontaktdaten:</strong> E-Mail-Adresse und Telefonnummer die Du mir bei direkter Kontaktaufnahme mitteilst.</div></li>
-        <li class="flex items-start gap-3"><span class="text-primary mt-1">→</span><div><strong class="text-on-surface">Technische Zugriffsdaten:</strong> IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seiten, verwendeter Browser und Betriebssystem. Diese Daten werden durch den Hosting-Dienst (GitHub Pages) technisch erfasst.</div></li>
+        <li class="flex items-start gap-3"><span class="text-primary mt-1">→</span><div><strong class="text-on-surface">Kontaktdaten:</strong> Name, E-Mail-Adresse, Telefonnummer und der Inhalt Deiner Nachricht, wenn Du mich über das Formular, per E-Mail, Telefon oder WhatsApp kontaktierst.</div></li>
+        <li class="flex items-start gap-3"><span class="text-primary mt-1">→</span><div><strong class="text-on-surface">Technische Zugriffsdaten:</strong> IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seiten, verwendeter Browser und Betriebssystem. Diese Daten werden durch den Hosting-Dienst (GitHub Pages) und die unten genannten technischen Dienste erfasst.</div></li>
                 <li class="flex items-start gap-3"><span class="text-primary mt-1">→</span><div><strong class="text-on-surface">Cookies:</strong> Deine Auswahl im Cookie-Hinweis wird lokal in Deinem Browser gespeichert (localStorage). Cookies von Google Analytics werden nur gesetzt, wenn Du zustimmst.</div></li>
       </ul>
     </section>
@@ -178,11 +180,11 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
         </div>
         <div class="bg-surface-container rounded-xl p-5 border border-outline-variant/20">
           <p class="font-semibold text-on-surface mb-1">Bearbeitung von Kontaktanfragen</p>
-          <p>Kontaktdaten (E-Mail, Telefon) die Du mir übermittelst, werden ausschliesslich zur Beantwortung Deiner Anfrage verwendet. Rechtsgrundlage: Vertragsanbahnung / Einwilligung (Art. 6 Abs. 1 lit. b und lit. a DSGVO / Art. 31 DSG).</p>
+          <p>Kontaktdaten und Nachrichten, die Du mir übermittelst, werden ausschliesslich zur Beantwortung Deiner Anfrage verwendet. Rechtsgrundlage: Vertragsanbahnung / Einwilligung (Art. 6 Abs. 1 lit. b und lit. a DSGVO / Art. 31 DSG).</p>
         </div>
         <div class="bg-surface-container rounded-xl p-5 border border-outline-variant/20">
           <p class="font-semibold text-on-surface mb-1">Google Analytics (nur mit Deiner Zustimmung)</p>
-          <p class="mb-4">Wenn Du im Cookie-Hinweis zustimmst, nutzt diese Website <strong class="text-on-surface">Google Analytics</strong>, um zu messen, wie sie verwendet wird, zum Beispiel welche Seiten aufgerufen werden. Dabei werden Cookies gesetzt und Nutzungsdaten an Google übermittelt, auch in die USA. Ohne Deine Zustimmung wird Google Analytics nicht geladen. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO / Art. 31 DSG).</p>
+          <p class="mb-4">Wenn Du im Cookie-Hinweis zustimmst, nutzt diese Website <strong class="text-on-surface">Google Analytics</strong> (Google Ireland Limited, Irland), um zu messen, wie sie verwendet wird, zum Beispiel welche Seiten aufgerufen werden. Dabei werden Cookies gesetzt und Nutzungsdaten an Google übermittelt, auch in die USA. Ohne Deine Zustimmung wird Google Analytics nicht geladen. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO / Art. 31 DSG).</p>
           <p class="font-semibold text-on-surface mb-1">Google Search Console</p>
           <p>Diese Website nutzt die <strong class="text-on-surface">Google Search Console</strong> ausschliesslich zur Analyse der organischen Suchperformance (Impressionen, Klicks, Suchanfragen). Es werden dabei keine personenbezogenen Nutzerdaten auf individueller Ebene erfasst. Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-primary hover:underline">policies.google.com/privacy</a>.</p>
         </div>
@@ -195,25 +197,37 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
           <p class="font-semibold text-on-surface mb-1">Kontaktformular via Formspree</p>
           <p>Wenn Du das Kontaktformular nutzt, bearbeite ich Name, E-Mail-Adresse und Nachricht, um Deine Anfrage zu beantworten. Der Versand läuft über <strong class="text-on-surface">Formspree</strong> (Formspree, Inc., USA), dabei werden die Daten in die USA übermittelt. Weitere Informationen: <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener" class="text-primary hover:underline">formspree.io/legal/privacy-policy</a>.</p>
         </div>
+        <div class="bg-surface-container rounded-xl p-5 border border-outline-variant/20 mt-4">
+          <p class="font-semibold text-on-surface mb-1">WhatsApp</p>
+          <p>Wenn Du mir über WhatsApp schreibst, bearbeitet auch WhatsApp (Meta Platforms Ireland Limited, Irland) Deine Daten nach den eigenen Datenschutzbestimmungen. Eine Übermittlung in die USA ist möglich.</p>
+        </div>
+        <div class="bg-surface-container rounded-xl p-5 border border-outline-variant/20 mt-4">
+          <p class="font-semibold text-on-surface mb-1">Schriften und Gestaltung</p>
+          <p>Für die Darstellung lädt diese Website Schriften und Symbole von <strong class="text-on-surface">Google Fonts</strong> (Google Ireland Limited, Irland) sowie eine Gestaltungsbibliothek von <strong class="text-on-surface">Tailwind CSS</strong> (Tailwind Labs Inc., Kanada, Auslieferung über ein weltweites Servernetz). Dabei wird Deine IP-Adresse an diese Anbieter übermittelt, auch ins Ausland und in die USA. Rechtsgrundlage: berechtigtes Interesse an einer einheitlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO / Art. 31 DSG).</p>
+        </div>
+        <div class="bg-surface-container rounded-xl p-5 border border-outline-variant/20 mt-4">
+          <p class="font-semibold text-on-surface mb-1">Google Maps (nur nach Klick)</p>
+          <p>Auf der Kontaktseite kannst Du eine Karte von <strong class="text-on-surface">Google Maps</strong> laden. Erst wenn Du auf «Karte laden» klickst, werden Daten wie Deine IP-Adresse an Google übermittelt, auch in die USA, und Google kann Cookies setzen. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO / Art. 31 DSG).</p>
+        </div>
 </div>
     </section>
 
     <!-- 5 -->
     <section>
       <h2 class="font-headline text-xl font-bold text-on-surface mb-4">5. Weitergabe von Daten an Dritte</h2>
-      <p>Personendaten werden nur an die oben genannten Dienstleister (GitHub, Google Analytics, Formspree) weitergegeben, soweit dies für den Betrieb der Website technisch notwendig ist. Eine Weitergabe an weitere Dritte, eine Nutzung für Werbezwecke oder ein Verkauf von Daten findet nicht statt.</p>
+      <p>Personendaten werden nur an die oben genannten Dienstleister (GitHub, Formspree, Google, Tailwind Labs und bei Kontakt über WhatsApp Meta) weitergegeben, soweit dies für den jeweils beschriebenen Zweck nötig ist. Eine Weitergabe an weitere Dritte, eine Nutzung für Werbezwecke oder ein Verkauf von Daten findet nicht statt.</p>
     </section>
 
     <!-- 6 -->
     <section>
       <h2 class="font-headline text-xl font-bold text-on-surface mb-4">6. Speicherdauer</h2>
-      <p>Kontaktanfragen werden nur so lange gespeichert, wie es für die Bearbeitung der Anfrage notwendig ist, in der Regel maximal <strong class="text-on-surface">12 Monate</strong>. Technische Zugriffsdaten werden durch GitHub Pages gemäss deren eigener Datenschutzrichtlinie gespeichert. Cookie-Einwilligungen werden im lokalen Speicher (localStorage) Deines Browsers gespeichert und verbleiben dort, bis Du sie selbst löschst.</p>
+      <p>Kontaktanfragen werden nur so lange gespeichert, wie es für die Bearbeitung der Anfrage notwendig ist, in der Regel maximal <strong class="text-on-surface">12 Monate</strong>. Technische Zugriffsdaten werden durch GitHub Pages gemäss deren eigener Datenschutzrichtlinie gespeichert. Daten in Google Analytics werden nach der dort eingestellten Aufbewahrungsdauer gelöscht. Deine Auswahl im Cookie-Hinweis wird im lokalen Speicher (localStorage) Deines Browsers gespeichert und verbleibt dort, bis Du sie selbst löschst.</p>
     </section>
 
     <!-- 7 -->
     <section>
       <h2 class="font-headline text-xl font-bold text-on-surface mb-4">7. Cookies</h2>
-      <p class="mb-4">Deine Auswahl im Cookie-Hinweis wird als Eintrag im lokalen Speicher Deines Browsers (localStorage) abgelegt. Google Analytics setzt nur dann Cookies, wenn Du zugestimmt hast. Du kannst Deine Auswahl jederzeit ändern: über den Link «Cookies» ganz unten auf jeder Seite. Lehnst Du dort ab, wird Google Analytics nicht mehr geladen, und seine Cookies werden gelöscht.</p>
+      <p class="mb-4">Deine Auswahl im Cookie-Hinweis wird als Eintrag im lokalen Speicher Deines Browsers (localStorage) abgelegt. Google Analytics setzt nur dann Cookies, wenn Du zugestimmt hast. Du kannst Deine Auswahl jederzeit ändern: über den Link «Cookies» ganz unten auf jeder Seite. Lehnst Du dort ab, wird Google Analytics nicht mehr geladen, und seine Cookies werden gelöscht. Lädst Du auf der Kontaktseite die Karte, kann auch Google Maps Cookies setzen.</p>
     </section>
 
     <!-- 8 -->

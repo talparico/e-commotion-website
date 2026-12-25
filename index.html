@@ -254,6 +254,27 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         .ghost-border {
             outline: 1px solid rgba(139, 127, 156, 0.25)
         }
+        /* Projekte: Webseiten im Fenster und auf dem Handy, blättern per Hover oder Knopf */
+        .projekt { position: relative; padding: 0 0 34px; --h: 400px; --m: 270px }
+        .projekt .bild { overflow: hidden }
+        .projekt img { width: 100%; height: auto; display: block; transition: transform 1.2s ease }
+        .fenster { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(60,0,110,.22); width: 94% }
+        .fenster .bild { height: var(--h) }
+        .leiste { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #ece4f4 }
+        .leiste i { width: 10px; height: 10px; border-radius: 50%; background: #b9a6cc }
+        .leiste span { margin-left: 10px; font-size: 13px; color: #5b5566 }
+        .handy { position: absolute; right: 0; bottom: 0; width: 22%; min-width: 104px; max-width: 150px; border: 5px solid #17131f; border-radius: 20px; overflow: hidden; background: #17131f; box-shadow: 0 18px 40px rgba(20,0,40,.4) }
+        .handy .bild { height: var(--m); border-radius: 14px }
+        .laeuft img { transition: transform 10s linear }
+        .laeuft .fenster img { transform: translateY(calc(-100% + var(--h))) }
+        .laeuft .handy img { transform: translateY(calc(-100% + var(--m))) }
+        @media (hover: hover) {
+            .projekt:hover img { transition: transform 10s linear }
+            .projekt:hover .fenster img { transform: translateY(calc(-100% + var(--h))) }
+            .projekt:hover .handy img { transform: translateY(calc(-100% + var(--m))) }
+        }
+        @media (max-width: 767px) { .projekt { --h: 230px; --m: 190px } }
+        @media (prefers-reduced-motion: reduce) { .projekt img, .laeuft img, .projekt:hover img { transition: none } }
         /* Handy: Karten seitlich wischen, ab Tablet Raster */
         .swipe {
             display: grid;
@@ -266,8 +287,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
                 overflow-x: auto;
                 scroll-snap-type: x mandatory;
                 padding-bottom: .5rem;
-                margin-right: -2.75rem;
-                padding-right: 2.75rem
+                margin-right: -2rem;
+                padding-right: 2rem
             }
             .swipe > * { scroll-snap-align: start }
         }
@@ -285,9 +306,11 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         summary::-webkit-details-marker { display: none }
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
         @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+        /* Offenes Menü lässt sich scrollen */
+        #mobile-menu { max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px); overflow-y: auto; overscroll-behavior: contain }
         /* Platz für die fixe Kontaktleiste rechts */
-        @media (max-width: 767px) { main > section > div[class] { padding-left: 1.25rem; padding-right: 2.75rem } }
-        @media (min-width: 768px) and (max-width: 1399px) { main > section > div[class] { padding-right: 4rem } }
+        @media (max-width: 767px) { main > section > div[class] { padding-left: 2rem; padding-right: 2rem } }
+        @media (min-width: 768px) and (max-width: 1399px) { main > section > div[class] { padding-left: 3.5rem; padding-right: 3.5rem } }
     </style>
 <!-- Google Analytics: lädt erst nach Zustimmung im Cookie-Hinweis -->
 <script>
@@ -382,80 +405,42 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 </a>
 </div>
 <main>
-<!-- Hero mit Kontaktformular -->
+<!-- Hero -->
 <section class="hero relative overflow-hidden pt-28 pb-14 md:pt-40 md:pb-24">
 <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-<div class="lg:col-span-7">
-<h1 class="text-4xl md:text-6xl font-extrabold font-headline leading-[1.05] tracking-tight mb-5">E-Commerce Agentur Schweiz: <span class="text-primary">SEO, GEO &amp; mehr Umsatz</span> für Deinen Onlineshop</h1>
-<p class="text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-8">Ich helfe Dir dabei, Deinen Onlineshop oder Deine Webseite sichtbarer zu machen: mit SEO, GEO, gezielter Analyse und einer Strategie, die wirklich mehr Kunden bringt.</p>
-<div class="flex items-center gap-4">
-<img src="/rico.jpeg" alt="Rico Thalparpan" width="305" height="374" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-top shrink-0 border-4 border-white shadow-lg" style="border-radius:50%"/>
-<div class="leading-snug"><p class="font-bold">Rico Thalparpan, Inhaber</p>
-<p><a href="tel:+41763382702" class="inline-block py-1 text-primary font-bold hover:underline">+41 76 338 27 02</a></p>
-<p><a href="mailto:service@e-commotion.ch" class="min-[360px]:whitespace-nowrap text-[15px] md:text-base inline-block py-1 text-primary font-bold hover:underline">service@e-commotion.ch</a></p></div>
+<div class="lg:col-span-7 text-center lg:text-left">
+<h1 class="text-[2.1rem] min-[380px]:text-4xl md:text-6xl font-extrabold font-headline leading-[1.05] tracking-tight mb-5">E-Commerce Agentur Schweiz: <span class="text-primary">SEO, GEO &amp; mehr Umsatz</span> für Deinen Onlineshop</h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">Ich helfe Dir dabei, Deinen Onlineshop oder Deine Webseite sichtbarer zu machen: mit SEO, GEO, gezielter Analyse und einer Strategie, die wirklich mehr Kunden bringt.</p>
+<div id="hero-cta" class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
+<a href="#anfrage" class="kinetic-gradient text-white font-bold px-7 py-4 rounded-full">KOSTENLOS BERATEN LASSEN</a>
+<a href="#projekte" class="bg-white text-primary border border-primary/40 hover:border-primary transition-colors font-bold px-7 py-4 rounded-full">Projekte ansehen</a>
 </div>
-<p class="mt-8 font-headline font-bold text-on-surface-variant">Pure Motion. Pure Commerce.</p>
+<ul class="mt-8 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-bold">
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary" style="font-size:20px" aria-hidden="true">check_circle</span>5 Jahre Praxis</li>
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary" style="font-size:20px" aria-hidden="true">check_circle</span>Eidg. Fachausweis</li>
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary" style="font-size:20px" aria-hidden="true">check_circle</span>Antwort innert 24 Stunden</li>
+</ul>
 </div>
-<!-- Kontaktformular (Formspree) -->
-<form id="anfrage" action="https://formspree.io/f/mwvwzzzq" method="POST" class="relative lg:col-span-5 scroll-mt-24 bg-white rounded-2xl p-5 md:p-8 shadow-[0_24px_70px_rgba(122,15,196,0.22)] space-y-4">
-<h2 class="font-headline text-xl font-extrabold">Kostenloses Erstgespräch anfragen</h2>
-<input type="hidden" name="_subject" value="Neue Anfrage über e-commotion.ch"/>
-<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
-<label class="block text-sm font-bold">Name<input id="anfrage-name" name="name" autocomplete="name" required class="w-full bg-white border border-outline focus:ring-2 focus:ring-primary focus:outline-none rounded-lg p-3 text-base font-normal mt-1"/></label>
-<label class="block text-sm font-bold">E-Mail<input id="anfrage-email" name="email" type="email" autocomplete="email" required class="w-full bg-white border border-outline focus:ring-2 focus:ring-primary focus:outline-none rounded-lg p-3 text-base font-normal mt-1"/></label>
-<label class="block text-sm font-bold">Worum geht's?<textarea id="anfrage-nachricht" name="nachricht" rows="4" required class="w-full bg-white border border-outline focus:ring-2 focus:ring-primary focus:outline-none rounded-lg p-3 text-base font-normal mt-1"></textarea></label>
-<button type="submit" class="kinetic-gradient text-white font-bold px-8 py-4 rounded-full w-full">Anfrage senden</button>
-<p id="anfrage-status" role="status" class="text-sm">Ich antworte innert 24 Stunden.</p>
-<p class="text-xs text-on-surface-variant">Deine Angaben werden über Formspree übermittelt. <a href="/datenschutz/" class="text-primary underline">Datenschutz</a></p>
-</form>
+<div class="lg:col-span-5 bg-white rounded-2xl p-5 md:p-8 shadow-[0_24px_70px_rgba(122,15,196,0.22)]">
+<h2 class="font-headline text-xl md:text-2xl font-extrabold mb-3">Das bekommst Du</h2>
+<ul>
+<li class="border-b border-outline-variant/20"><a href="/seo/" class="group flex items-center gap-4 py-3.5"><span class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">travel_explore</span></span><span class="flex-1 min-w-0"><b class="block font-headline group-hover:text-primary transition-colors">Mehr Sichtbarkeit</b><span class="block text-sm text-on-surface-variant leading-snug">Gefunden werden auf Google und in KI-Antworten.</span></span><span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span></a></li>
+<li class="border-b border-outline-variant/20"><a href="/webseiten-erstellen/" class="group flex items-center gap-4 py-3.5"><span class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">web</span></span><span class="flex-1 min-w-0"><b class="block font-headline group-hover:text-primary transition-colors">Webseite oder Onlineshop</b><span class="block text-sm text-on-surface-variant leading-snug">Von Grund auf gebaut, schnell und für das Handy optimiert.</span></span><span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span></a></li>
+<li class="border-b border-outline-variant/20"><a href="/conversion-rate-optimierung/" class="group flex items-center gap-4 py-3.5"><span class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">trending_up</span></span><span class="flex-1 min-w-0"><b class="block font-headline group-hover:text-primary transition-colors">Mehr Anfragen und Verkäufe</b><span class="block text-sm text-on-surface-variant leading-snug">Besucher klar zur Anfrage oder zum Kauf führen.</span></span><span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span></a></li>
+<li class="border-b border-outline-variant/20"><a href="/ai-tools/" class="group flex items-center gap-4 py-3.5"><span class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">smart_toy</span></span><span class="flex-1 min-w-0"><b class="block font-headline group-hover:text-primary transition-colors">Weniger Handarbeit</b><span class="block text-sm text-on-surface-variant leading-snug">Automationen und AI-Tools, die Dir Zeit sparen.</span></span><span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span></a></li>
+</ul>
+<div class="flex items-center gap-4 pt-5">
+<img src="/rico.jpeg" alt="Rico Thalparpan" width="305" height="374" class="w-14 h-14 object-cover object-top shrink-0" style="border-radius:50%"/>
+<p class="text-sm leading-snug"><b class="block text-base">Rico Thalparpan</b>Dein Ansprechpartner von der ersten Idee bis zum Ergebnis.</p>
 </div>
-<script>
-document.getElementById('anfrage').addEventListener('submit',async function(e){
-  e.preventDefault();
-  const f=this, b=f.querySelector('button'), s=document.getElementById('anfrage-status');
-  b.disabled=true; s.textContent='Wird gesendet...';
-  try{
-    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    if(!r.ok) throw new Error();
-    f.reset(); s.textContent='Danke, Deine Anfrage ist angekommen. Ich melde mich innert 24 Stunden.';
-  }catch(err){ s.textContent='Das hat nicht geklappt. Schreib mir bitte an service@e-commotion.ch.'; }
-  b.disabled=false;
-});
-</script>
-</section>
-
-<!-- So kommen Kunden (Illustration) -->
-<section class="violett text-white py-14 md:py-24">
-<div class="max-w-7xl mx-auto px-6 md:px-8">
-<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4">So kommen neue Kunden zu Dir</h2>
-<p class="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mb-8 md:mb-12">Ein Beispiel: Du hast eine Schreinerei, und jemand in Deiner Region möchte einen Tisch nach Mass.</p>
-<ol class="grid gap-10 lg:grid-cols-3 lg:gap-8">
-<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
-<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">search</span>Google-Suche</p>
-<p class="border border-outline-variant/40 px-4 py-2 text-sm mb-4" style="border-radius:99px">Tisch nach Mass Zürich</p>
-<p class="font-bold text-primary leading-snug">Schreinerei Muster: Tische nach Mass</p><p class="text-sm text-on-surface-variant mt-1">Massivholztische aus eigener Werkstatt. Jetzt Offerte anfragen.</p></div>
-<div class="mt-5 md:mt-0 lg:mt-6"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">1. Man findet Dich auf Google</h3>
-<p class="text-white/90 leading-relaxed">Die Person sucht nach einem Tisch und sieht Deine Webseite in den Resultaten. Dafür sorge ich mit <a class="underline" href="/seo/">SEO</a>.</p></div></li>
-<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
-<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">auto_awesome</span>ChatGPT und andere KI</p>
-<p class="ml-auto w-fit bg-surface-container-high rounded-xl px-4 py-2 text-sm mb-4">Wer baut Tische nach Mass in Zürich?</p>
-<p class="text-sm leading-relaxed">Zum Beispiel die <b class="text-primary">Schreinerei Muster</b>. Sie fertigt Massivholztische in der eigenen Werkstatt.</p></div>
-<div class="mt-5 md:mt-0 lg:mt-6"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">2. Auch die KI kennt Dich</h3>
-<p class="text-white/90 leading-relaxed">Viele fragen heute ChatGPT statt Google. Damit Du dort genannt werden kannst, gibt es <a class="underline" href="/geo/">GEO</a>.</p></div></li>
-<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
-<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">mail</span>Dein Postfach</p>
-<p class="font-bold">Neue Anfrage über Deine Webseite</p><p class="text-sm text-on-surface-variant mt-1 leading-relaxed">«Guten Tag, ich hätte gerne eine Offerte für einen Esstisch, 2 Meter lang.»</p>
-<p class="flex items-center gap-2 mt-3 text-sm text-primary font-bold"><span class="material-symbols-outlined" style="font-size:20px">check_circle</span>Automatisch bestätigt</p></div>
-<div class="mt-5 md:mt-0 lg:mt-6"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">3. Du bekommst die Anfrage</h3>
-<p class="text-white/90 leading-relaxed">Eine klare <a class="underline" href="/webseiten-erstellen/">Webseite</a> macht das Anfragen einfach, <a class="underline" href="/ai-tools/">Automationen</a> nehmen Dir Arbeit ab.</p></div></li>
-</ol>
+</div>
 </div>
 </section>
 
 <!-- Warum mit mir -->
 <section class="py-10 md:py-16">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
-<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-6 md:mb-8">Warum Schweizer Marken auf e-commotion setzen</h2>
+<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-6 md:mb-8 text-center md:text-left">Warum Schweizer Marken auf e-commotion setzen</h2>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-4">
 <div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">100+</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Keywords Platz 1</div></div>
 <div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">8</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Optimierte Shops</div></div>
@@ -463,42 +448,105 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">1:1</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Direkt mit Rico</div></div>
 </div>
 <div class="swipe md:grid-cols-3">
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Bewährte E-Commerce-Expertise</h3><p class="text-on-surface-variant text-sm leading-relaxed">5 Jahre Praxis als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">monitoring</span></div><h3 class="text-lg font-bold font-headline mb-2">Resultate statt Berichte</h3><p class="text-on-surface-variant text-sm leading-relaxed">Ich messe mich an Deinem Umsatz, nicht an Präsentationen. Meine KPIs sind mit Deinem Erfolg verknüpft.</p></div>
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><h3 class="text-lg font-bold font-headline mb-2">Shopify-Expertise und Know-how</h3><p class="text-on-surface-variant text-sm leading-relaxed">Shopify ist meine Kernkompetenz, kombiniert mit AI-Tools und Automationen für echten Mehrwert.</p></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 text-center md:text-left"><div class="mx-auto md:mx-0 w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Bewährte E-Commerce-Expertise</h3><p class="text-on-surface-variant text-sm leading-relaxed">5 Jahre Praxis als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 text-center md:text-left"><div class="mx-auto md:mx-0 w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">monitoring</span></div><h3 class="text-lg font-bold font-headline mb-2">Resultate statt Berichte</h3><p class="text-on-surface-variant text-sm leading-relaxed">Ich messe mich an Deinem Umsatz, nicht an Präsentationen. Meine KPIs sind mit Deinem Erfolg verknüpft.</p></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 text-center md:text-left"><div class="mx-auto md:mx-0 w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><h3 class="text-lg font-bold font-headline mb-2">Shopify-Expertise und Know-how</h3><p class="text-on-surface-variant text-sm leading-relaxed">Shopify ist meine Kernkompetenz, kombiniert mit AI-Tools und Automationen für echten Mehrwert.</p></div>
 </div>
 </div>
 </section>
 
 <!-- Projekte -->
-<section class="py-10 md:py-16 bg-surface-container-low">
+<section id="projekte" class="py-12 md:py-20 bg-surface-container-low scroll-mt-16 overflow-hidden">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
-<div class="flex items-center justify-between gap-4 mb-6 md:mb-10">
-<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight">Meine Projekte</h2>
-<a href="/projekte/" class="text-primary font-label font-bold text-sm hover:underline shrink-0">Alle ansehen →</a>
+<div class="text-center md:text-left md:flex items-end justify-between gap-4 mb-10 md:mb-14">
+<div><h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-3">Meine Projekte</h2>
+<p class="text-on-surface-variant max-w-xl">Zwei Betriebe, zwei eigenständige Auftritte. Blättere die Webseiten gleich hier durch.</p></div>
+<a href="/projekte/" class="inline-block mt-3 text-primary font-bold text-sm hover:underline shrink-0">Alle Details →</a>
 </div>
-<div class="swipe md:grid-cols-3">
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20">
-<div class="h-20 flex items-center mb-3"><img src="/holzdesign-louis-logo.png" alt="Logo Holzdesign Louis" loading="lazy" class="h-8 w-auto"/></div>
-<h3 class="font-headline font-bold text-lg">Holzdesign Louis</h3>
-<a href="https://www.holzdesign-louis.ch" target="_blank" rel="noopener" class="text-primary text-sm hover:underline">holzdesign-louis.ch</a>
-<p class="text-on-surface-variant text-sm leading-relaxed my-3">Webseite mit CMS: kostenlos gehostet und selbständig pflegbar. SEO folgt.</p>
-<div class="flex flex-wrap gap-1.5"><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">Webseite</span><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">CMS</span><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">SEO geplant</span></div>
+<div class="space-y-16 md:space-y-24">
+<article class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-center">
+<div class="projekt lg:col-span-7" id="projekt-louis">
+<div class="fenster"><p class="leiste" aria-hidden="true"><i></i><i></i><i></i><span>holzdesign-louis.ch</span></p><div class="bild"><img src="/bilder/holzdesign-louis-computer.webp" alt="Startseite von Holzdesign Louis auf dem Computer" loading="lazy" width="1100" height="2900"/></div></div>
+<div class="handy"><div class="bild"><img src="/bilder/holzdesign-louis-handy.webp" alt="Startseite von Holzdesign Louis auf dem Handy" loading="lazy" width="420" height="2600"/></div></div>
 </div>
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20">
-<div class="h-20 flex items-center mb-3"><img src="/hauswartung-hecht-logo.png" alt="Logo Hauswartung Hecht" loading="lazy" class="h-20 w-auto"/></div>
-<h3 class="font-headline font-bold text-lg">Hauswartung Hecht</h3>
-<a href="https://www.hauswartung-hecht.ch" target="_blank" rel="noopener" class="text-primary text-sm hover:underline">hauswartung-hecht.ch</a>
-<p class="text-on-surface-variant text-sm leading-relaxed my-3">Webseite für einen 1-Mann-Betrieb, live und visitenkarten-ready. SEO in Planung.</p>
-<div class="flex flex-wrap gap-1.5"><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">Webseite</span><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">SEO geplant</span></div>
-</div>
-<div class="rounded-2xl border border-dashed border-outline p-5 md:p-6 flex flex-col items-center justify-center text-center">
-<span class="material-symbols-outlined text-primary text-3xl mb-2" aria-hidden="true">add_circle</span>
-<h3 class="font-headline font-bold text-lg mb-1">Dein Projekt</h3>
-<p class="text-on-surface-variant text-sm mb-4">Werde das nächste Erfolgsbeispiel.</p>
-<a href="#anfrage" class="kinetic-gradient text-white font-bold px-5 py-3 rounded-full text-sm">JETZT ANFRAGEN</a>
+<div class="lg:col-span-5">
+<p class="text-primary font-bold text-sm mb-1 text-center lg:text-left">Schreinerei, St. Gallen</p>
+<h3 class="font-headline font-extrabold text-2xl md:text-3xl tracking-tight mb-3 text-center lg:text-left">Holzdesign Louis</h3>
+<p class="text-on-surface-variant leading-relaxed mb-4">Webseite für eine Schreinerei, von Grund auf aufgebaut. Grosse Bilder zeigen das Handwerk, und neue Referenzen erfasst der Betrieb selbst.</p>
+<ul class="space-y-2 font-bold text-sm md:text-base mb-6">
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Inhalte selbständig pflegbar dank CMS</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Keine laufenden Kosten für Webseite und CMS</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Optimiert für Handy und Computer</li>
+</ul>
+<div class="flex flex-wrap justify-center lg:justify-start gap-3">
+<button type="button" aria-pressed="false" aria-controls="projekt-louis" data-projekt="projekt-louis" class="kinetic-gradient text-white font-bold px-5 py-3 rounded-full text-sm flex items-center gap-2"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">play_arrow</span><span>Seite durchblättern</span></button>
+<a href="https://www.holzdesign-louis.ch" target="_blank" rel="noopener" class="bg-white text-primary border border-primary/40 hover:border-primary transition-colors font-bold px-5 py-3 rounded-full text-sm">Webseite besuchen</a>
 </div>
 </div>
+</article>
+<article class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-center">
+<div class="projekt lg:col-span-7 lg:order-2" id="projekt-hecht">
+<div class="fenster"><p class="leiste" aria-hidden="true"><i></i><i></i><i></i><span>hauswartung-hecht.ch</span></p><div class="bild"><img src="/bilder/hauswartung-hecht-computer.webp" alt="Startseite von Hauswartung Hecht auf dem Computer" loading="lazy" width="1100" height="2900"/></div></div>
+<div class="handy"><div class="bild"><img src="/bilder/hauswartung-hecht-handy.webp" alt="Startseite von Hauswartung Hecht auf dem Handy" loading="lazy" width="420" height="2600"/></div></div>
+</div>
+<div class="lg:col-span-5">
+<p class="text-primary font-bold text-sm mb-1 text-center lg:text-left">Hauswartung, Zentralschweiz</p>
+<h3 class="font-headline font-extrabold text-2xl md:text-3xl tracking-tight mb-3 text-center lg:text-left">Hauswartung Hecht</h3>
+<p class="text-on-surface-variant leading-relaxed mb-4">Webseite für einen 1-Mann-Betrieb, auf Mass zugeschnitten. Leistungen, Einsatzgebiet und Kontakt sind auf einen Blick erfassbar.</p>
+<ul class="space-y-2 font-bold text-sm md:text-base mb-6">
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Bereit für Visitenkarten, Fahrzeuge und Flyer</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Änderungen übernehme ich direkt</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Optimiert für Handy und Computer</li>
+</ul>
+<div class="flex flex-wrap justify-center lg:justify-start gap-3">
+<button type="button" aria-pressed="false" aria-controls="projekt-hecht" data-projekt="projekt-hecht" class="kinetic-gradient text-white font-bold px-5 py-3 rounded-full text-sm flex items-center gap-2"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">play_arrow</span><span>Seite durchblättern</span></button>
+<a href="https://www.hauswartung-hecht.ch" target="_blank" rel="noopener" class="bg-white text-primary border border-primary/40 hover:border-primary transition-colors font-bold px-5 py-3 rounded-full text-sm">Webseite besuchen</a>
+</div>
+</div>
+</article>
+</div>
+<div class="mt-16 md:mt-24 rounded-2xl border border-dashed border-outline p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+<div><h3 class="font-headline font-extrabold text-xl md:text-2xl mb-1">Dein Projekt</h3><p class="text-on-surface-variant">Werde das nächste Erfolgsbeispiel.</p></div>
+<a href="#anfrage" class="kinetic-gradient text-white font-bold px-7 py-4 rounded-full text-sm shrink-0">JETZT ANFRAGEN</a>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-projekt]').forEach(function(b){
+  b.addEventListener('click',function(){
+    const an=document.getElementById(b.dataset.projekt).classList.toggle('laeuft');
+    b.setAttribute('aria-pressed',an);
+    b.children[0].textContent=an?'vertical_align_top':'play_arrow';
+    b.children[1].textContent=an?'Zurück nach oben':'Seite durchblättern';
+  });
+});
+</script>
+</section>
+
+<!-- So kommen Kunden (Illustration) -->
+<section class="violett text-white py-14 md:py-24">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4 text-center md:text-left">So kommen neue Kunden zu Dir</h2>
+<p class="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mb-8 md:mb-12 text-center md:text-left">Ein Beispiel: Jemand in der Region sucht eine Schreinerei für einen Esstisch nach Mass.</p>
+<ol class="grid gap-12 lg:grid-cols-3 lg:gap-8">
+<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
+<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">search</span>Google-Suche</p>
+<p class="border border-outline-variant/40 px-4 py-2 text-sm mb-4" style="border-radius:99px">Esstisch nach Mass Zürich</p>
+<p class="font-bold text-primary leading-snug">Esstische nach Mass | Schreinerei Muster</p><p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Massivholztische aus eigener Werkstatt, gefertigt nach Deinen Wünschen. Jetzt unverbindliche Offerte anfragen.</p></div>
+<div class="mt-5 md:mt-0 lg:mt-6 text-center md:text-left"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">1. Gefunden auf Google</h3>
+<p class="text-white/90 leading-relaxed">Mit <a class="underline" href="/seo/">SEO</a> schaffe ich die Grundlage, damit Deine Webseite dort erscheint, wo Deine Kundschaft sucht: saubere Technik, passende Suchbegriffe, gute Inhalte.</p></div></li>
+<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
+<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">auto_awesome</span>KI-Assistent</p>
+<p class="ml-auto w-fit bg-surface-container-high rounded-xl px-4 py-2 text-sm mb-4">Welche Schreinerei in Zürich fertigt Esstische nach Mass?</p>
+<p class="text-sm leading-relaxed">Die <b class="text-primary">Schreinerei Muster</b> bietet massgefertigte Esstische aus Massivholz an. Beratung, Planung und Fertigung erfolgen aus einer Hand.</p></div>
+<div class="mt-5 md:mt-0 lg:mt-6 text-center md:text-left"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">2. Empfohlen von der KI</h3>
+<p class="text-white/90 leading-relaxed">Immer mehr Menschen fragen ChatGPT oder Perplexity. Mit <a class="underline" href="/geo/">GEO</a> bereite ich Deine Inhalte so auf, dass KI-Systeme sie verstehen und als Quelle nutzen können.</p></div></li>
+<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
+<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">mail</span>Posteingang</p>
+<p class="font-bold">Neue Anfrage: Esstisch nach Mass</p><p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Guten Tag, wir suchen einen Esstisch aus Eiche für acht Personen. Können Sie uns eine Offerte erstellen?</p>
+<p class="flex items-center gap-2 mt-3 text-sm text-primary font-bold"><span class="material-symbols-outlined" style="font-size:20px">check_circle</span>Eingang automatisch bestätigt</p></div>
+<div class="mt-5 md:mt-0 lg:mt-6 text-center md:text-left"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">3. Die Anfrage kommt an</h3>
+<p class="text-white/90 leading-relaxed">Eine klar aufgebaute <a class="underline" href="/webseiten-erstellen/">Webseite</a> führt direkt zur Anfrage. <a class="underline" href="/ai-tools/">Automationen</a> bestätigen den Eingang und sparen Dir Zeit.</p></div></li>
+</ol>
 </div>
 </section>
 
@@ -506,7 +554,7 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <section class="py-10 md:py-16">
 <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
 <div class="min-w-0">
-<h2 class="font-headline text-2xl md:text-4xl font-extrabold tracking-tight mb-4">Full Service E-Commerce Agentur Schweiz</h2>
+<h2 class="font-headline text-2xl md:text-4xl font-extrabold tracking-tight mb-4 text-center md:text-left">Full Service E-Commerce Agentur Schweiz</h2>
 <div class="space-y-4 text-on-surface-variant text-base leading-relaxed">
 <p>Viele kleine Unternehmen arbeiten mit 3, 4 oder 5 verschiedenen Dienstleistern gleichzeitig: einer für die Website, einer für SEO, ein anderer für Social Media. Das Ergebnis sind hohe Kosten, schlechte Abstimmung und niemand, der das Gesamtbild im Blick hat.</p>
 <p>Bei e-commotion ist das anders. Ich übernehme die Koordination des gesamten digitalen Setups, von der Website über SEO und GEO bis zu Social Media und Automationen. Und wo Spezialisten sinnvoll sind, bringe ich mein Partnernetzwerk mit: geprüft, erfahren und direkt eingebunden.</p>
@@ -527,7 +575,7 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <!-- Dienstleistungen -->
 <section class="py-10 md:py-16 bg-surface-container-low">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
-<div class="flex flex-col md:flex-row justify-between md:items-end mb-8 gap-4">
+<div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-8 gap-4 text-center md:text-left">
 <div class="max-w-2xl">
 <h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-3">Meine Dienstleistungen im Überblick</h2>
 <p class="text-on-surface-variant">Von SEO über Social Media bis zur Kundenbindung. Alle Details findest Du auf der Dienstleistungsseite.</p>
@@ -582,10 +630,10 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <!-- FAQ -->
 <section id="faq" class="py-12 md:py-20 scroll-mt-16">
 <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-<div class="lg:col-span-4 lg:sticky lg:top-28">
+<div class="lg:col-span-4 lg:sticky lg:top-28 text-center lg:text-left">
 <h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4">Häufige Fragen zu SEO, GEO und Webseiten</h2>
 <p class="text-on-surface-variant leading-relaxed mb-6">Kurz und ohne Fachjargon beantwortet. Deine Frage ist nicht dabei? Schreib mir einfach.</p>
-<div class="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="#anfrage" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">FRAGE STELLEN</a>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3"><a href="#anfrage" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">FRAGE STELLEN</a>
 <a href="/faq/" class="text-primary font-bold text-sm hover:underline">Alle Fragen →</a></div>
 </div>
 <div class="lg:col-span-8 space-y-3">
@@ -606,9 +654,9 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <!-- Über mich -->
 <section class="py-12 md:py-20 bg-surface-container-low">
 <div class="max-w-5xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-[300px_1fr] items-center gap-8 md:gap-14">
-<img src="/rico.jpeg" alt="Rico Thalparpan, Inhaber von e-commotion.ch" width="305" height="374" loading="lazy" class="w-48 md:w-full h-auto rounded-2xl shadow-[14px_14px_0_#7a0fc4]"/>
+<img src="/rico.jpeg" alt="Rico Thalparpan, Inhaber von e-commotion.ch" width="305" height="374" loading="lazy" class="w-52 mx-auto md:w-full h-auto rounded-2xl shadow-[14px_14px_0_#7a0fc4]"/>
 <div>
-<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-4">Wer hinter e-commotion steckt</h2>
+<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-4 text-center md:text-left">Wer hinter e-commotion steckt</h2>
 <div class="space-y-3 text-on-surface-variant leading-relaxed">
 <p>Ich bin Rico Thalparpan, Gründer und Inhaber von e-commotion. Ich durfte mehrere Onlineshops von früh an begleiten und habe hautnah erlebt, wie junge Unternehmen wachsen, sich verändern und international werden.</p>
 <p>Angefangen habe ich im Detailhandel. Der stationäre Handel hat mir ein gutes Gespür für Kunden und Verkauf mitgegeben, das ich bis heute im E-Commerce anwende.</p>
@@ -618,19 +666,48 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>5 Jahre Praxis als E-Commerce Manager</li>
 <li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Detailhandelsfachmann EFZ</li>
 </ul>
-<div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-7">
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-3 mt-7">
 <a href="#anfrage" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">SCHREIB MIR</a>
 <a href="/ueber/" class="text-primary font-bold text-sm hover:underline">Mehr über mich →</a>
 </div></div></div>
 </section>
 
-<!-- Abschluss -->
-<section class="violett text-white py-14 md:py-24">
-<div class="max-w-4xl mx-auto px-6 md:px-8 text-center">
-<h2 class="text-3xl md:text-6xl font-extrabold font-headline tracking-tight mb-4">Bereit, Deinen Shop auf das nächste Level zu heben?</h2>
-<p class="text-base md:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">Lass uns gemeinsam herausfinden, wo der grösste Hebel in Deinem Shop liegt und wie ich Dir helfen kann, dauerhaft zu wachsen.</p>
-<a href="/kontakt/" class="bg-white text-primary hover:bg-surface-container-high transition-colors font-bold px-8 md:px-12 py-4 md:py-5 rounded-full text-base md:text-lg inline-block">JETZT KOSTENLOS BERATEN LASSEN</a>
+<!-- Kontakt -->
+<section id="kontakt" class="violett text-white py-14 md:py-24">
+<div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+<div class="lg:col-span-6 text-center lg:text-left">
+<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4">Bereit, Deinen Shop auf das nächste Level zu heben?</h2>
+<p class="text-base md:text-xl text-white/90 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">Lass uns gemeinsam herausfinden, wo der grösste Hebel in Deinem Shop liegt und wie ich Dir helfen kann, dauerhaft zu wachsen.</p>
+<div class="space-y-1 text-lg font-bold">
+<p><a href="tel:+41763382702" class="inline-flex items-center gap-3 py-2 hover:underline"><span class="material-symbols-outlined" aria-hidden="true">call</span>+41 76 338 27 02</a></p>
+<p><a href="mailto:service@e-commotion.ch" class="inline-flex items-center gap-3 py-2 hover:underline"><span class="material-symbols-outlined" aria-hidden="true">mail</span>service@e-commotion.ch</a></p>
 </div>
+</div>
+<form id="anfrage" action="https://formspree.io/f/mwvwzzzq" method="POST" class="lg:col-span-6 scroll-mt-24 bg-white text-on-surface rounded-2xl p-5 md:p-8 shadow-2xl space-y-4">
+<h2 class="font-headline text-xl font-extrabold">Kostenloses Erstgespräch anfragen</h2>
+<input type="hidden" name="_subject" value="Neue Anfrage über e-commotion.ch"/>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
+<label class="block text-sm font-bold">Name<input id="anfrage-name" name="name" autocomplete="name" required class="w-full bg-white border border-outline focus:ring-2 focus:ring-primary focus:outline-none rounded-lg p-3 text-base font-normal mt-1"/></label>
+<label class="block text-sm font-bold">E-Mail<input id="anfrage-email" name="email" type="email" autocomplete="email" required class="w-full bg-white border border-outline focus:ring-2 focus:ring-primary focus:outline-none rounded-lg p-3 text-base font-normal mt-1"/></label>
+<label class="block text-sm font-bold">Worum geht's?<textarea id="anfrage-nachricht" name="nachricht" rows="4" required class="w-full bg-white border border-outline focus:ring-2 focus:ring-primary focus:outline-none rounded-lg p-3 text-base font-normal mt-1"></textarea></label>
+<button type="submit" class="kinetic-gradient text-white font-bold px-8 py-4 rounded-full w-full">Anfrage senden</button>
+<p id="anfrage-status" role="status" class="text-sm">Ich antworte innert 24 Stunden.</p>
+<p class="text-xs text-on-surface-variant">Deine Angaben werden über Formspree übermittelt. <a href="/datenschutz/" class="text-primary underline">Datenschutz</a></p>
+</form>
+</div>
+<script>
+document.getElementById('anfrage').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const f=this, b=f.querySelector('button'), s=document.getElementById('anfrage-status');
+  b.disabled=true; s.textContent='Wird gesendet...';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok) throw new Error();
+    f.reset(); s.textContent='Danke, Deine Anfrage ist angekommen. Ich melde mich innert 24 Stunden.';
+  }catch(err){ s.textContent='Das hat nicht geklappt. Schreib mir bitte an service@e-commotion.ch.'; }
+  b.disabled=false;
+});
+</script>
 </section>
 </main>
 <!-- Impressum Modal -->
@@ -704,8 +781,15 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <a href="/kontakt/" class="kinetic-gradient text-white font-bold px-8 py-4 rounded-full text-sm shadow-[0_8px_30px_rgba(141,0,230,0.4)] flex items-center gap-2 active:scale-95 transition-all duration-300">KOSTENLOS BERATEN LASSEN</a>
 </div>
 <script>
-/* Mobile-Button ausblenden, solange das Formular sichtbar ist (sonst verdeckt er die Felder) */
-new IntersectionObserver(function(e){const c=document.getElementById('mobile-cta'),v=e[0].isIntersecting;c.classList.toggle('opacity-0',v);c.classList.toggle('invisible',v);},{rootMargin:'0px 0px -25% 0px'}).observe(document.getElementById('anfrage'));
+/* Mobile-Button ausblenden, solange der Button oben oder das Formular sichtbar ist */
+(function(){
+  const c=document.getElementById('mobile-cta'),sichtbar=new Set();
+  const o=new IntersectionObserver(function(e){
+    e.forEach(function(x){x.isIntersecting?sichtbar.add(x.target):sichtbar.delete(x.target);});
+    c.classList.toggle('opacity-0',sichtbar.size>0);c.classList.toggle('invisible',sichtbar.size>0);
+  });
+  o.observe(document.getElementById('hero-cta'));o.observe(document.getElementById('anfrage'));
+})();
 </script>
 <!-- Cookie Banner -->
 <div id="cookie-banner" role="region" aria-label="Cookie-Hinweis" class="fixed bottom-0 left-0 right-0 z-[200] md:bottom-6 md:left-6 md:right-auto md:max-w-md bg-white border-t border-outline-variant/30 md:border md:rounded-xl p-6 shadow-2xl" style="display:none;">
