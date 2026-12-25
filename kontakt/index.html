@@ -245,6 +245,32 @@ document.addEventListener('click', function(e) {
 
 </div>
 
+<!-- Kontaktformular (Formspree) -->
+<form id="contact-form" action="https://formspree.io/f/mwvwzzzq" method="POST" class="bg-surface-container rounded-2xl p-5 md:p-8 border border-outline-variant/20 space-y-4 mb-8">
+<h2 class="font-headline text-xl font-extrabold">Anfrage senden</h2>
+<input type="hidden" name="_subject" value="Neue Anfrage über e-commotion.ch"/>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none"/>
+<label class="block text-sm text-on-surface-variant">Name<input name="name" autocomplete="name" required class="w-full bg-surface-container-lowest border border-outline-variant/30 focus:ring-1 focus:ring-primary rounded-lg p-3 text-on-surface mt-1"/></label>
+<label class="block text-sm text-on-surface-variant">E-Mail<input name="email" type="email" autocomplete="email" required class="w-full bg-surface-container-lowest border border-outline-variant/30 focus:ring-1 focus:ring-primary rounded-lg p-3 text-on-surface mt-1"/></label>
+<label class="block text-sm text-on-surface-variant">Worum geht's?<textarea name="nachricht" rows="5" required class="w-full bg-surface-container-lowest border border-outline-variant/30 focus:ring-1 focus:ring-primary rounded-lg p-3 text-on-surface mt-1"></textarea></label>
+<button type="submit" class="kinetic-gradient text-white font-bold px-8 py-4 rounded-full w-full md:w-auto">Anfrage senden</button>
+<p class="text-xs text-on-surface-variant">Deine Angaben werden über Formspree übermittelt. <a href="/datenschutz/" class="text-primary hover:underline">Datenschutz</a></p>
+<p id="form-status" role="status" class="text-sm text-on-surface"></p>
+</form>
+<script>
+document.getElementById('contact-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const f=this, b=f.querySelector('button'), s=document.getElementById('form-status');
+  b.disabled=true; s.textContent='Wird gesendet...';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok) throw new Error();
+    f.reset(); s.textContent='Danke, Deine Anfrage ist angekommen. Ich melde mich innert 24 Stunden.';
+  }catch(err){ s.textContent='Das hat nicht geklappt. Schreib mir bitte an service@e-commotion.ch.'; }
+  b.disabled=false;
+});
+</script>
+
 <!-- Map: Bonstetten -->
 <div class="rounded-2xl overflow-hidden h-56 md:h-72 ghost-border">
 <iframe
