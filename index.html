@@ -265,14 +265,16 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
                 grid-auto-columns: 86%;
                 overflow-x: auto;
                 scroll-snap-type: x mandatory;
-                padding-bottom: .5rem
+                padding-bottom: .5rem;
+                margin-right: -2.75rem;
+                padding-right: 2.75rem
             }
             .swipe > * { scroll-snap-align: start }
         }
         .hero { background: radial-gradient(60% 75% at 88% 45%, #dcc0f5 0%, rgba(241,234,249,.7) 45%, #fff 100%) }
         .violett { background: linear-gradient(120deg, #4d0880 0%, #7a0fc4 100%) }
-        .mock { background: #fff; color: #17131f; border-radius: 1rem; padding: 1.25rem; min-height: 250px; box-shadow: 0 20px 50px rgba(20,0,40,.35) }
-        .mock i { display: block; height: 8px; border-radius: 4px; background: #e2d8ec; margin-top: 10px }
+        .mock { background: #fff; color: #17131f; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 20px 50px rgba(20,0,40,.35) }
+        @media (min-width: 1024px) { .mock { min-height: 245px } }
         /* Karten gleiten beim Scrollen sanft ein (nur wo unterstützt und gewünscht) */
         @supports (animation-timeline: view()) {
             @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
@@ -283,6 +285,9 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         summary::-webkit-details-marker { display: none }
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
         @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+        /* Platz für die fixe Kontaktleiste rechts */
+        @media (max-width: 767px) { main > section > div[class] { padding-left: 1.25rem; padding-right: 2.75rem } }
+        @media (min-width: 768px) and (max-width: 1399px) { main > section > div[class] { padding-right: 4rem } }
     </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4JPXQW6BV8"></script>
@@ -295,10 +300,10 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
 </head>
 <body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-x-hidden">
 <!-- Nav -->
-<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-outline-variant/10">
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-outline-variant/10">
 <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
-<a href="/" class="text-xl font-bold tracking-tighter text-on-surface font-headline">e-commotion.ch</a>
-<div class="hidden md:flex items-center space-x-8 font-headline tracking-tight"><a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-300" href="/">Home</a>
+<a href="/" class="whitespace-nowrap text-xl font-bold tracking-tighter text-on-surface font-headline">e-commotion.ch</a>
+<div class="hidden lg:flex items-center whitespace-nowrap text-sm xl:text-base space-x-5 xl:space-x-8 font-headline tracking-tight"><a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-300" href="/">Home</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/projekte/">Projekte</a>
 <div class="relative" id="nav-dropdown-wrapper"><button class="text-on-surface-variant hover:text-primary transition-colors duration-300 flex items-center gap-1 font-headline tracking-tight" onclick="toggleDropdown()" id="nav-dropdown-btn">Dienstleistungen <span class="material-symbols-outlined" style="font-size:16px">expand_more</span></button><div id="nav-dropdown" class="absolute top-full left-0 mt-2 w-72 bg-white border border-outline-variant/30 rounded-xl p-2 shadow-xl z-50 hidden"><a href="/leistungen/" class="block px-4 py-2.5 text-sm text-primary font-bold rounded-lg transition-colors">Alle Dienstleistungen</a>
 <a href="/seo/" class="block px-4 py-2.5 text-sm text-on-surface-variant hover:text-primary rounded-lg transition-colors">SEO-Optimierung</a>
@@ -314,15 +319,15 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/faq/">FAQ</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="/blog/">Blog</a></div>
 <div class="flex items-center gap-3">
-<a href="/kontakt/" class="hidden md:inline-block kinetic-gradient text-white font-bold px-5 py-2 rounded-full text-sm active:scale-95 transition-all duration-300">KOSTENLOS BERATEN LASSEN</a>
-<button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()" aria-label="Menü öffnen">
+<a href="/kontakt/" class="hidden md:inline-block whitespace-nowrap kinetic-gradient text-white font-bold px-4 xl:px-5 py-2 rounded-full text-xs xl:text-sm active:scale-95 transition-all duration-300">KOSTENLOS BERATEN LASSEN</a>
+<button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()" aria-label="Menü öffnen">
 <span class="w-6 h-0.5 bg-on-surface transition-all duration-300" id="bar1"></span>
 <span class="w-6 h-0.5 bg-on-surface transition-all duration-300" id="bar2"></span>
 <span class="w-6 h-0.5 bg-on-surface transition-all duration-300" id="bar3"></span>
 </button>
 </div>
 </div>
-<div id="mobile-menu" class="hidden md:hidden bg-white border-t border-outline-variant/10 px-6 py-4 flex flex-col gap-1 font-headline"><a class="text-primary font-bold py-2 border-b border-outline-variant/10" href="/">Home</a>
+<div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-outline-variant/10 px-6 py-4 flex flex-col gap-1 font-headline"><a class="text-primary font-bold py-2 border-b border-outline-variant/10" href="/">Home</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="/projekte/">Projekte</a>
 <div class="border-b border-outline-variant/10">
 <div class="flex items-center justify-between py-2">
@@ -354,16 +359,16 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 </script>
 <!-- Fixed side contacts -->
 <div class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col overflow-hidden rounded-l-xl shadow-lg">
-<a href="tel:+41763382702" title="+41 76 338 27 02" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
+<a href="tel:+41763382702" title="+41 76 338 27 02" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
 <span class="material-symbols-outlined text-lg">call</span>
 </a>
-<a href="mailto:service@e-commotion.ch" title="service@e-commotion.ch" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
+<a href="mailto:service@e-commotion.ch" title="service@e-commotion.ch" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
 <span class="material-symbols-outlined text-lg">mail</span>
 </a>
-<a href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener" title="Instagram" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
+<a href="https://www.instagram.com/e_commotion_ch" target="_blank" rel="noopener" title="Instagram" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary border-b border-outline-variant/20">
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
 </a>
-<a href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener" title="LinkedIn" class="bg-surface-container-high hover:bg-primary transition-colors w-10 h-10 flex items-center justify-center text-primary hover:text-on-primary">
+<a href="https://www.linkedin.com/company/e-commotion" target="_blank" rel="noopener" title="LinkedIn" class="bg-surface-container-high hover:bg-primary transition-colors w-8 h-11 md:w-10 md:h-10 flex items-center justify-center text-primary hover:text-on-primary">
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
 </a>
 </div>
@@ -373,12 +378,12 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 <div class="lg:col-span-7">
 <h1 class="text-4xl md:text-6xl font-extrabold font-headline leading-[1.05] tracking-tight mb-5">E-Commerce Agentur Schweiz: <span class="text-primary">SEO, GEO &amp; mehr Umsatz</span> für Deinen Onlineshop</h1>
-<p class="text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-8 pr-6 md:pr-0">Ich helfe Dir dabei, Deinen Onlineshop oder Deine Webseite sichtbarer zu machen: mit SEO, GEO, gezielter Analyse und einer Strategie, die wirklich mehr Kunden bringt.</p>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-8">Ich helfe Dir dabei, Deinen Onlineshop oder Deine Webseite sichtbarer zu machen: mit SEO, GEO, gezielter Analyse und einer Strategie, die wirklich mehr Kunden bringt.</p>
 <div class="flex items-center gap-4">
-<img src="/rico.jpeg" alt="Rico Thalparpan" width="305" height="374" class="w-20 h-20 rounded-full object-cover object-top shrink-0 border-4 border-white shadow-lg" style="border-radius:50%"/>
+<img src="/rico.jpeg" alt="Rico Thalparpan" width="305" height="374" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-top shrink-0 border-4 border-white shadow-lg" style="border-radius:50%"/>
 <div class="leading-snug"><p class="font-bold">Rico Thalparpan, Inhaber</p>
 <p><a href="tel:+41763382702" class="inline-block py-1 text-primary font-bold hover:underline">+41 76 338 27 02</a></p>
-<p><a href="mailto:service@e-commotion.ch" class="inline-block py-1 text-primary font-bold hover:underline">service@e-commotion.ch</a></p></div>
+<p><a href="mailto:service@e-commotion.ch" class="whitespace-nowrap inline-block py-1 text-primary font-bold hover:underline">service@e-commotion.ch</a></p></div>
 </div>
 <p class="mt-8 font-headline font-bold text-on-surface-variant">Pure Motion. Pure Commerce.</p>
 </div>
@@ -410,30 +415,31 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 </script>
 </section>
 
-<!-- So wirst Du gefunden (Illustration) -->
+<!-- So kommen Kunden (Illustration) -->
 <section class="violett text-white py-14 md:py-24">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
-<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4 max-w-3xl">Von der Suche bis zur Anfrage</h2>
-<p class="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mb-8 md:mb-12">So greifen Webseite, SEO, GEO und Automationen ineinander.</p>
-<div class="swipe md:grid-cols-3 md:gap-8">
-<div class="flex flex-col"><div class="mock" aria-hidden="true">
-<div class="flex items-center gap-2 rounded-full border border-outline-variant/40 px-4 py-2.5 mb-4" style="border-radius:99px"><span class="material-symbols-outlined text-primary" style="font-size:20px">search</span><span class="text-sm">schreinerei in meiner nähe</span></div>
-<div class="rounded-xl bg-surface-container-high p-4 mb-3"><p class="text-xs text-on-surface-variant">deine-webseite.ch</p><p class="font-bold text-primary">Dein Betrieb</p><i style="width:92%"></i><i style="width:64%"></i></div>
-<div class="px-4"><i style="width:45%"></i><i style="width:85%"></i></div></div>
-<h3 class="font-headline font-bold text-xl md:text-2xl mt-5 mb-2">Auf Google gefunden</h3>
-<p class="text-white/90 leading-relaxed">Mit <a class="underline" href="/seo/">SEO</a> wirst Du dort sichtbar, wo Deine Kundschaft sucht.</p></div>
-<div class="flex flex-col"><div class="mock" aria-hidden="true">
-<p class="ml-auto w-fit bg-surface-container-high rounded-xl px-4 py-2.5 text-sm mb-4">Wer baut mir einen Tisch nach Mass?</p>
-<div class="flex gap-3"><span class="material-symbols-outlined text-primary">auto_awesome</span><div class="flex-1 text-sm"><p>Ein passender Betrieb ist <b class="text-primary">Dein Betrieb</b>.</p><i style="width:95%"></i><i style="width:80%"></i><i style="width:55%"></i><span class="inline-block mt-2 text-xs text-primary font-bold border border-primary/30 rounded-full px-3 py-1">Quelle: deine-webseite.ch</span></div></div></div>
-<h3 class="font-headline font-bold text-xl md:text-2xl mt-5 mb-2">Von KI empfohlen</h3>
-<p class="text-white/90 leading-relaxed">Mit <a class="underline" href="/geo/">GEO</a> verstehen ChatGPT und Perplexity, was Du anbietest.</p></div>
-<div class="flex flex-col"><div class="mock flex flex-col justify-center" aria-hidden="true">
-<div class="rounded-xl shadow-lg border border-outline-variant/20 p-4 flex gap-3 items-start"><span class="kinetic-gradient text-white rounded-full w-10 h-10 shrink-0 flex items-center justify-center"><span class="material-symbols-outlined">mail</span></span><div class="text-sm"><p class="font-bold">Neue Anfrage</p><p class="text-on-surface-variant">«Guten Tag, ich hätte gerne eine Offerte für einen Esstisch.»</p></div></div>
-<div class="flex items-center gap-2 mt-4 text-sm text-primary font-bold"><span class="material-symbols-outlined">check_circle</span>Bestätigung automatisch verschickt</div></div>
-<h3 class="font-headline font-bold text-xl md:text-2xl mt-5 mb-2">Anfrage im Postfach</h3>
-<p class="text-white/90 leading-relaxed">Eine klare <a class="underline" href="/webseiten-erstellen/">Webseite</a> und <a class="underline" href="/ai-tools/">Automationen</a> machen aus Besuchen Anfragen.</p></div>
-</div>
-<p class="text-white/80 text-sm mt-8">Darstellungen als Beispiel.</p>
+<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4">So kommen neue Kunden zu Dir</h2>
+<p class="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mb-8 md:mb-12">Ein Beispiel: Du hast eine Schreinerei, und jemand in Deiner Region möchte einen Tisch nach Mass.</p>
+<ol class="grid gap-10 lg:grid-cols-3 lg:gap-8">
+<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
+<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">search</span>Google-Suche</p>
+<p class="border border-outline-variant/40 px-4 py-2 text-sm mb-4" style="border-radius:99px">Tisch nach Mass Zürich</p>
+<p class="font-bold text-primary leading-snug">Schreinerei Muster: Tische nach Mass</p><p class="text-sm text-on-surface-variant mt-1">Massivholztische aus eigener Werkstatt. Jetzt Offerte anfragen.</p></div>
+<div class="mt-5 md:mt-0 lg:mt-6"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">1. Man findet Dich auf Google</h3>
+<p class="text-white/90 leading-relaxed">Die Person sucht nach einem Tisch und sieht Deine Webseite in den Resultaten. Dafür sorge ich mit <a class="underline" href="/seo/">SEO</a>.</p></div></li>
+<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
+<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">auto_awesome</span>ChatGPT und andere KI</p>
+<p class="ml-auto w-fit bg-surface-container-high rounded-xl px-4 py-2 text-sm mb-4">Wer baut Tische nach Mass in Zürich?</p>
+<p class="text-sm leading-relaxed">Zum Beispiel die <b class="text-primary">Schreinerei Muster</b>. Sie fertigt Massivholztische in der eigenen Werkstatt.</p></div>
+<div class="mt-5 md:mt-0 lg:mt-6"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">2. Auch die KI kennt Dich</h3>
+<p class="text-white/90 leading-relaxed">Viele fragen heute ChatGPT statt Google. Damit Du dort genannt werden kannst, gibt es <a class="underline" href="/geo/">GEO</a>.</p></div></li>
+<li class="md:grid md:grid-cols-2 md:gap-8 md:items-center lg:flex lg:flex-col lg:items-stretch lg:gap-0">
+<div class="mock" aria-hidden="true"><p class="flex items-center gap-2 text-xs font-bold text-on-surface-variant pb-3 mb-4 border-b border-outline-variant/20"><span class="material-symbols-outlined text-primary" style="font-size:18px">mail</span>Dein Postfach</p>
+<p class="font-bold">Neue Anfrage über Deine Webseite</p><p class="text-sm text-on-surface-variant mt-1 leading-relaxed">«Guten Tag, ich hätte gerne eine Offerte für einen Esstisch, 2 Meter lang.»</p>
+<p class="flex items-center gap-2 mt-3 text-sm text-primary font-bold"><span class="material-symbols-outlined" style="font-size:20px">check_circle</span>Automatisch bestätigt</p></div>
+<div class="mt-5 md:mt-0 lg:mt-6"><h3 class="font-headline font-bold text-xl md:text-2xl mb-2">3. Du bekommst die Anfrage</h3>
+<p class="text-white/90 leading-relaxed">Eine klare <a class="underline" href="/webseiten-erstellen/">Webseite</a> macht das Anfragen einfach, <a class="underline" href="/ai-tools/">Automationen</a> nehmen Dir Arbeit ab.</p></div></li>
+</ol>
 </div>
 </section>
 
@@ -441,11 +447,11 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <section class="py-10 md:py-16">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
 <h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-6 md:mb-8">Warum Schweizer Marken auf e-commotion setzen</h2>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 mb-10 md:mb-14">
-<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">100+</div><div class="text-sm md:text-base font-bold">Keywords Platz 1</div></div>
-<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">8</div><div class="text-sm md:text-base font-bold">Optimierte Shops</div></div>
-<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">+110%</div><div class="text-sm md:text-base font-bold">Traffic GEO</div></div>
-<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">1:1</div><div class="text-sm md:text-base font-bold">Direkt mit Rico</div></div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-4">
+<div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">100+</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Keywords Platz 1</div></div>
+<div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">8</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Optimierte Shops</div></div>
+<div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">+110%</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Traffic GEO</div></div>
+<div class="bg-surface-container-low rounded-xl px-2 py-5 md:py-7 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl lg:text-5xl font-black text-primary font-headline mb-1">1:1</div><div class="text-xs md:text-sm font-bold text-on-surface-variant">Direkt mit Rico</div></div>
 </div>
 <div class="swipe md:grid-cols-3">
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Bewährte E-Commerce-Expertise</h3><p class="text-on-surface-variant text-sm leading-relaxed">Über 4 Jahre Praxis als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
@@ -520,44 +526,44 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <a href="/leistungen/" class="text-primary font-bold font-label text-sm hover:underline shrink-0">Alle Dienstleistungen →</a>
 </div>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4">
-<a href="/seo/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/seo/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">search</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">SEO-Optimierung</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">SEO-Optimierung</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Besser auf Google gefunden werden, mit technischer Optimierung, Keyword-Strategie und nachhaltigem Traffic-Aufbau.</p>
 </a>
-<a href="/geo/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/geo/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">auto_awesome</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">GEO-Optimierung</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">GEO-Optimierung</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Sichtbar bei ChatGPT, Perplexity und Google AI Overviews. Die Suche der Zukunft heute angehen.</p>
 </a>
-<a href="/conversion-rate-optimierung/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/conversion-rate-optimierung/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">trending_up</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">Conversion-Optimierung</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">Conversion-Optimierung</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Mehr Käufer aus dem gleichen Traffic durch gezielte Optimierungen.</p>
 </a>
-<a href="/webseiten-erstellen/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/webseiten-erstellen/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">web</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">Webseiten &amp; Onlineshops</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">Webseiten &amp; Onlineshops</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Von Grund auf neu gebaut: SEO-optimiert, mobilfreundlich und auf Deine Ziele ausgerichtet.</p>
 </a>
-<a href="/kundenbindung/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/kundenbindung/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">loyalty</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">Kundenbindung</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">Kundenbindung</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Nach dem Kauf ist vor dem Kauf: Kunden halten und regelmässig zurückbringen.</p>
 </a>
-<a href="/ai-tools/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/ai-tools/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">smart_toy</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">AI-Tools &amp; Automationen</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">AI-Tools &amp; Automationen</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Zeit sparen mit den richtigen Tools. Praxisnah und direkt umsetzbar.</p>
 </a>
-<a href="/social-media/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/social-media/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">groups</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">Social Media</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">Social Media</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Professionell auf Instagram, TikTok, LinkedIn und Pinterest, zusammen mit einem erfahrenen Partner.</p>
 </a>
-<a href="/ux-ui/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
+<a href="/ux-ui/" class="bg-white rounded-xl p-3 min-[360px]:p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">palette</span>
-<h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">UX/UI Design</h3>
+<h3 lang="de" class="font-headline text-[13px] min-[360px]:text-sm md:text-lg font-bold break-words hyphens-auto md:hyphens-none md:mb-2 group-hover:text-primary transition-colors">UX/UI Design</h3>
 <p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Shops, die nicht nur gut aussehen, sondern auch konvertieren.</p>
 </a>
 </div>
