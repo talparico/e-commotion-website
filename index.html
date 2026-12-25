@@ -644,18 +644,34 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 <p id="anfrage-status" role="status" class="text-sm">Ich antworte innert 24 Stunden.</p>
 <p class="text-xs text-on-surface-variant">Deine Angaben werden über Formspree übermittelt. <a href="/datenschutz/" class="text-primary underline">Datenschutz</a></p>
 </form>
+<div id="danke" class="hidden lg:col-span-6 bg-white shadow-2xl text-on-surface rounded-2xl px-6 py-12 md:p-14 text-center">
+<span class="kinetic-gradient text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style="border-radius:50%"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<h2 tabindex="-1" class="font-headline text-3xl md:text-4xl font-extrabold tracking-tight mb-3" style="outline:none">Danke, Deine Anfrage ist angekommen!</h2>
+<p class="text-on-surface-variant md:text-lg leading-relaxed mb-6">Ich melde mich innert 24 Stunden persönlich bei Dir.</p>
+<p class="mb-8">Eilt es? Ruf mich an: <a href="tel:+41763382702" class="text-primary font-bold underline whitespace-nowrap">+41 76 338 27 02</a></p>
+<button type="button" id="danke-neu" class="text-primary font-bold text-sm underline">Weitere Anfrage senden</button>
+</div>
 </div>
 <script>
 document.getElementById('anfrage').addEventListener('submit',async function(e){
   e.preventDefault();
-  const f=this, b=f.querySelector('button'), s=document.getElementById('anfrage-status');
-  b.disabled=true; s.textContent='Wird gesendet...';
+  const f=this, b=f.querySelector('button[type=submit]'), s=document.getElementById('anfrage-status'), d=document.getElementById('danke');
+  const text=b.textContent; b.disabled=true; b.textContent='Wird gesendet …'; s.className='text-sm';
   try{
     const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
     if(!r.ok) throw new Error();
-    f.reset(); s.textContent='Danke, Deine Anfrage ist angekommen. Ich melde mich innert 24 Stunden.';
-  }catch(err){ s.textContent='Das hat nicht geklappt. Schreib mir bitte an service@e-commotion.ch.'; }
-  b.disabled=false;
+    f.reset(); s.textContent='';
+    f.classList.add('hidden'); d.classList.remove('hidden');
+    d.scrollIntoView({block:'center'}); d.querySelector('h2').focus({preventScroll:true});
+  }catch(err){
+    s.className='rounded-lg border-2 border-error text-error font-bold p-4';
+    s.innerHTML='Das hat leider nicht geklappt. Schreib mir bitte direkt an <a href="mailto:service@e-commotion.ch" class="underline">service@e-commotion.ch</a>.';
+  }
+  b.disabled=false; b.textContent=text;
+});
+document.getElementById('danke-neu').addEventListener('click',function(){
+  document.getElementById('danke').classList.add('hidden');
+  const f=document.getElementById('anfrage'); f.classList.remove('hidden'); f.querySelector('[name=name]').focus();
 });
 </script>
 </section>
