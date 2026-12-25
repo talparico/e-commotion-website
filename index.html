@@ -754,7 +754,7 @@ document.getElementById('danke-neu').addEventListener('click',function(){
     e.forEach(function(x){x.isIntersecting?sichtbar.add(x.target):sichtbar.delete(x.target);});
     c.classList.toggle('opacity-0',sichtbar.size>0);c.classList.toggle('invisible',sichtbar.size>0);
   });
-  o.observe(document.getElementById('hero-cta'));o.observe(document.getElementById('anfrage'));
+  o.observe(document.getElementById('hero-cta'));o.observe(document.getElementById('anfrage'));o.observe(document.getElementById('danke'));
 })();
 </script>
 <!-- Cookie Banner -->
