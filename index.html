@@ -156,10 +156,50 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "Was kostet eine Webseite oder SEO-Optimierung?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Das hängt vom Umfang ab. Ein einmaliger SEO-Audit ist günstiger als eine laufende Betreuung, eine kleine Webseite günstiger als ein Onlineshop. Im kostenlosen Erstgespräch klären wir, was Du brauchst, danach bekommst Du ein individuelles Angebot."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Wie läuft eine Zusammenarbeit mit e-commotion ab?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Wir starten mit einem kostenlosen Erstgespräch. Ich lerne Deinen Betrieb, Deine Ziele und Herausforderungen kennen. Danach bekommst Du ein konkretes Angebot. Nach Deiner Zusage arbeiten wir direkt zusammen, ohne Zwischenhändler."
+      "text": "Wir starten mit einem kostenlosen Erstgespräch. Ich lerne Deinen Betrieb und Deine Ziele kennen und mache Dir ein konkretes Angebot. Nach Deiner Zusage arbeiten wir direkt zusammen, ohne Zwischenhändler."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was ist SEO und wann wirkt es?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SEO (Search Engine Optimization) macht Deine Webseite auf Google besser sichtbar. Erste Verbesserungen sind oft nach 4 bis 8 Wochen zu sehen, deutliche Rankinggewinne typischerweise nach 3 bis 6 Monaten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was ist GEO-Optimierung?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GEO (Generative Engine Optimization) bereitet Deine Inhalte so auf, dass KI-Suchen wie ChatGPT, Perplexity und Google AI Overviews sie verstehen und als Quelle nennen können. Garantieren lässt sich eine Nennung nicht, aber die Chancen steigen mit klaren, gut strukturierten Inhalten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Brauche ich SEO oder GEO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Am besten beides. SEO optimiert für Rankings auf Google, GEO für Antworten von KI-Assistenten. Die beiden ergänzen sich, denn gute Struktur und klare Inhalte helfen bei beidem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich meine Webseite später selbst bearbeiten?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, wenn Du das möchtest. Ich kann Deine Webseite mit einem CMS bauen, damit Du Texte und Bilder selbständig pflegst, wie bei Holzdesign Louis."
      }
     },
     {
@@ -167,23 +207,23 @@
      "name": "Für wen ist e-commotion geeignet?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Für Schweizer KMU und Onlineshops, die messbar wachsen wollen, egal ob gerade gestartet oder bereits etabliert. Ich helfe dort, wo der grösste Hebel liegt."
+      "text": "Für Schweizer KMU und Onlineshops, die wachsen wollen, vom 1-Mann-Betrieb bis zum etablierten Shop. Ich helfe dort, wo der grösste Hebel liegt."
      }
     },
     {
      "@type": "Question",
-     "name": "Was kostet die Zusammenarbeit?",
+     "name": "Arbeitet Rico alleine oder mit einem Team?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Das Erstgespräch ist kostenlos und unverbindlich. Die Kosten hängen vom Umfang ab, darum erstelle ich Dir danach ein individuelles Angebot."
+      "text": "Ich führe e-commotion alleine und bin Dein Ansprechpartner, von der ersten Anfrage bis zur Umsetzung. Wo es Spezialisten braucht, hole ich geprüfte Partner dazu und koordiniere sie für Dich."
      }
     },
     {
      "@type": "Question",
-     "name": "Was ist der Unterschied zwischen SEO und GEO?",
+     "name": "Bietest Du auch laufende Betreuung an?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "SEO optimiert Deine Seite für Rankings auf Google. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Perplexity Dich als vertrauenswürdige Quelle nennen können. Beides ergänzt sich."
+      "text": "Ja. Neben Einzelprojekten betreue ich SEO, GEO und Conversion-Optimierung auch laufend. Die Details besprechen wir im Erstgespräch."
      }
     },
     {
@@ -228,6 +268,17 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
                 padding-bottom: .5rem
             }
             .swipe > * { scroll-snap-align: start }
+        }
+        .hero { background: radial-gradient(60% 75% at 88% 45%, #dcc0f5 0%, rgba(241,234,249,.7) 45%, #fff 100%) }
+        .violett { background: linear-gradient(120deg, #4d0880 0%, #7a0fc4 100%) }
+        .mock { background: #fff; color: #17131f; border-radius: 1rem; padding: 1.25rem; min-height: 250px; box-shadow: 0 20px 50px rgba(20,0,40,.35) }
+        .mock i { display: block; height: 8px; border-radius: 4px; background: #e2d8ec; margin-top: 10px }
+        /* Karten gleiten beim Scrollen sanft ein (nur wo unterstützt und gewünscht) */
+        @supports (animation-timeline: view()) {
+            @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+                .swipe > * { animation: rein linear both; animation-timeline: view(); animation-range: entry 0% entry 60% }
+                @keyframes rein { from { opacity: 0; transform: translateY(40px) } }
+            }
         }
         summary::-webkit-details-marker { display: none }
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
@@ -318,19 +369,21 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 </div>
 <main>
 <!-- Hero mit Kontaktformular -->
-<section class="pt-24 pb-12 md:pt-36 md:pb-20">
+<section class="hero relative overflow-hidden pt-28 pb-14 md:pt-40 md:pb-24">
 <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 <div class="lg:col-span-7">
-<h1 class="text-3xl md:text-5xl xl:text-6xl font-extrabold font-headline leading-[1.1] tracking-tighter mb-3">E-Commerce Agentur Schweiz: SEO, GEO und Webseiten für Deinen Erfolg</h1>
-<p class="text-primary font-label text-sm font-bold tracking-[0.2em] uppercase mb-6">Pure Motion. Pure Commerce.</p>
-<p class="text-base md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-6">Ich bin Rico und unterstütze Schweizer KMU mit Webseiten, Onlineshops, SEO und Automationen. Du sprichst immer direkt mit mir.</p>
-<ul class="space-y-2 text-base">
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">call</span><a href="tel:+41763382702" class="font-bold hover:text-primary transition-colors">+41 76 338 27 02</a></li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">mail</span><a href="mailto:service@e-commotion.ch" class="font-bold hover:text-primary transition-colors">service@e-commotion.ch</a></li>
-</ul>
+<h1 class="text-4xl md:text-6xl font-extrabold font-headline leading-[1.05] tracking-tight mb-5">E-Commerce Agentur Schweiz: <span class="text-primary">SEO, GEO &amp; mehr Umsatz</span> für Deinen Onlineshop</h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-8 pr-6 md:pr-0">Ich helfe Dir dabei, Deinen Onlineshop oder Deine Webseite sichtbarer zu machen: mit SEO, GEO, gezielter Analyse und einer Strategie, die wirklich mehr Kunden bringt.</p>
+<div class="flex items-center gap-4">
+<img src="/rico.jpeg" alt="Rico Thalparpan" width="305" height="374" class="w-20 h-20 rounded-full object-cover object-top shrink-0 border-4 border-white shadow-lg" style="border-radius:50%"/>
+<div class="leading-snug"><p class="font-bold">Rico Thalparpan, Inhaber</p>
+<p><a href="tel:+41763382702" class="inline-block py-1 text-primary font-bold hover:underline">+41 76 338 27 02</a></p>
+<p><a href="mailto:service@e-commotion.ch" class="inline-block py-1 text-primary font-bold hover:underline">service@e-commotion.ch</a></p></div>
+</div>
+<p class="mt-8 font-headline font-bold text-on-surface-variant">Pure Motion. Pure Commerce.</p>
 </div>
 <!-- Kontaktformular (Formspree) -->
-<form id="anfrage" action="https://formspree.io/f/mwvwzzzq" method="POST" class="lg:col-span-5 scroll-mt-24 bg-surface-container-low rounded-2xl p-5 md:p-8 border border-outline-variant/20 space-y-4">
+<form id="anfrage" action="https://formspree.io/f/mwvwzzzq" method="POST" class="relative lg:col-span-5 scroll-mt-24 bg-white rounded-2xl p-5 md:p-8 shadow-[0_24px_70px_rgba(122,15,196,0.22)] space-y-4">
 <h2 class="font-headline text-xl font-extrabold">Kostenloses Erstgespräch anfragen</h2>
 <input type="hidden" name="_subject" value="Neue Anfrage über e-commotion.ch"/>
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
@@ -357,26 +410,53 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 </script>
 </section>
 
-<!-- Warum mit mir -->
-<section class="py-10 md:py-16 bg-surface-container-low">
+<!-- So wirst Du gefunden (Illustration) -->
+<section class="violett text-white py-14 md:py-24">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
-<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-6 md:mb-8">Warum Schweizer KMU mit mir arbeiten</h2>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-white rounded-xl p-4 md:p-5 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl font-black text-primary font-headline mb-1">100+</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Keywords Platz 1</div></div>
-<div class="bg-white rounded-xl p-4 md:p-5 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl font-black text-primary font-headline mb-1">8</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Optimierte Shops</div></div>
-<div class="bg-white rounded-xl p-4 md:p-5 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl font-black text-primary font-headline mb-1">+110%</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Traffic GEO</div></div>
-<div class="bg-white rounded-xl p-4 md:p-5 text-center border border-outline-variant/20"><div class="text-3xl md:text-4xl font-black text-primary font-headline mb-1">1:1</div><div class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Direkt mit Rico</div></div>
+<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4 max-w-3xl">Von der Suche bis zur Anfrage</h2>
+<p class="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mb-8 md:mb-12">So greifen Webseite, SEO, GEO und Automationen ineinander.</p>
+<div class="swipe md:grid-cols-3 md:gap-8">
+<div class="flex flex-col"><div class="mock" aria-hidden="true">
+<div class="flex items-center gap-2 rounded-full border border-outline-variant/40 px-4 py-2.5 mb-4" style="border-radius:99px"><span class="material-symbols-outlined text-primary" style="font-size:20px">search</span><span class="text-sm">schreinerei in meiner nähe</span></div>
+<div class="rounded-xl bg-surface-container-high p-4 mb-3"><p class="text-xs text-on-surface-variant">deine-webseite.ch</p><p class="font-bold text-primary">Dein Betrieb</p><i style="width:92%"></i><i style="width:64%"></i></div>
+<div class="px-4"><i style="width:45%"></i><i style="width:85%"></i></div></div>
+<h3 class="font-headline font-bold text-xl md:text-2xl mt-5 mb-2">Auf Google gefunden</h3>
+<p class="text-white/90 leading-relaxed">Mit <a class="underline" href="/seo/">SEO</a> wirst Du dort sichtbar, wo Deine Kundschaft sucht.</p></div>
+<div class="flex flex-col"><div class="mock" aria-hidden="true">
+<p class="ml-auto w-fit bg-surface-container-high rounded-xl px-4 py-2.5 text-sm mb-4">Wer baut mir einen Tisch nach Mass?</p>
+<div class="flex gap-3"><span class="material-symbols-outlined text-primary">auto_awesome</span><div class="flex-1 text-sm"><p>Ein passender Betrieb ist <b class="text-primary">Dein Betrieb</b>.</p><i style="width:95%"></i><i style="width:80%"></i><i style="width:55%"></i><span class="inline-block mt-2 text-xs text-primary font-bold border border-primary/30 rounded-full px-3 py-1">Quelle: deine-webseite.ch</span></div></div></div>
+<h3 class="font-headline font-bold text-xl md:text-2xl mt-5 mb-2">Von KI empfohlen</h3>
+<p class="text-white/90 leading-relaxed">Mit <a class="underline" href="/geo/">GEO</a> verstehen ChatGPT und Perplexity, was Du anbietest.</p></div>
+<div class="flex flex-col"><div class="mock flex flex-col justify-center" aria-hidden="true">
+<div class="rounded-xl shadow-lg border border-outline-variant/20 p-4 flex gap-3 items-start"><span class="kinetic-gradient text-white rounded-full w-10 h-10 shrink-0 flex items-center justify-center"><span class="material-symbols-outlined">mail</span></span><div class="text-sm"><p class="font-bold">Neue Anfrage</p><p class="text-on-surface-variant">«Guten Tag, ich hätte gerne eine Offerte für einen Esstisch.»</p></div></div>
+<div class="flex items-center gap-2 mt-4 text-sm text-primary font-bold"><span class="material-symbols-outlined">check_circle</span>Bestätigung automatisch verschickt</div></div>
+<h3 class="font-headline font-bold text-xl md:text-2xl mt-5 mb-2">Anfrage im Postfach</h3>
+<p class="text-white/90 leading-relaxed">Eine klare <a class="underline" href="/webseiten-erstellen/">Webseite</a> und <a class="underline" href="/ai-tools/">Automationen</a> machen aus Besuchen Anfragen.</p></div>
+</div>
+<p class="text-white/80 text-sm mt-8">Darstellungen als Beispiel.</p>
+</div>
+</section>
+
+<!-- Warum mit mir -->
+<section class="py-10 md:py-16">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-6 md:mb-8">Warum Schweizer Marken auf e-commotion setzen</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 mb-10 md:mb-14">
+<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">100+</div><div class="text-sm md:text-base font-bold">Keywords Platz 1</div></div>
+<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">8</div><div class="text-sm md:text-base font-bold">Optimierte Shops</div></div>
+<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">+110%</div><div class="text-sm md:text-base font-bold">Traffic GEO</div></div>
+<div><div class="text-5xl md:text-7xl font-black text-primary font-headline tracking-tight mb-1">1:1</div><div class="text-sm md:text-base font-bold">Direkt mit Rico</div></div>
 </div>
 <div class="swipe md:grid-cols-3">
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Erfahrung aus der Praxis</h3><p class="text-on-surface-variant text-sm leading-relaxed">Über 4 Jahre als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span></div><h3 class="text-lg font-bold font-headline mb-2">Bewährte E-Commerce-Expertise</h3><p class="text-on-surface-variant text-sm leading-relaxed">Über 4 Jahre Praxis als E-Commerce Manager, immer nah am Markt und an den Trends.</p></div>
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">monitoring</span></div><h3 class="text-lg font-bold font-headline mb-2">Resultate statt Berichte</h3><p class="text-on-surface-variant text-sm leading-relaxed">Ich messe mich an Deinem Umsatz, nicht an Präsentationen. Meine KPIs sind mit Deinem Erfolg verknüpft.</p></div>
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><h3 class="text-lg font-bold font-headline mb-2">Shopify-Expertise und Know-how</h3><p class="text-on-surface-variant text-sm leading-relaxed">Shopify ist meine Kernkompetenz, kombiniert mit AI-Tools und Automationen, die Dir wirklich etwas bringen.</p></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><h3 class="text-lg font-bold font-headline mb-2">Shopify-Expertise und Know-how</h3><p class="text-on-surface-variant text-sm leading-relaxed">Shopify ist meine Kernkompetenz, kombiniert mit AI-Tools und Automationen für echten Mehrwert.</p></div>
 </div>
 </div>
 </section>
 
 <!-- Projekte -->
-<section class="py-10 md:py-16">
+<section class="py-10 md:py-16 bg-surface-container-low">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
 <div class="flex items-center justify-between gap-4 mb-6 md:mb-10">
 <h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight">Meine Projekte</h2>
@@ -394,13 +474,13 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <div class="h-20 flex items-center mb-3"><img src="/hauswartung-hecht-logo.png" alt="Logo Hauswartung Hecht" loading="lazy" class="h-20 w-auto"/></div>
 <h3 class="font-headline font-bold text-lg">Hauswartung Hecht</h3>
 <a href="https://www.hauswartung-hecht.ch" target="_blank" rel="noopener" class="text-primary text-sm hover:underline">hauswartung-hecht.ch</a>
-<p class="text-on-surface-variant text-sm leading-relaxed my-3">Webseite für einen 1-Mann-Betrieb, live und bereit für die Visitenkarte. SEO in Planung.</p>
+<p class="text-on-surface-variant text-sm leading-relaxed my-3">Webseite für einen 1-Mann-Betrieb, live und visitenkarten-ready. SEO in Planung.</p>
 <div class="flex flex-wrap gap-1.5"><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">Webseite</span><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-label uppercase">SEO geplant</span></div>
 </div>
 <div class="rounded-2xl border border-dashed border-outline p-5 md:p-6 flex flex-col items-center justify-center text-center">
 <span class="material-symbols-outlined text-primary text-3xl mb-2" aria-hidden="true">add_circle</span>
 <h3 class="font-headline font-bold text-lg mb-1">Dein Projekt</h3>
-<p class="text-on-surface-variant text-sm mb-4">Erzähl mir, was Du vorhast.</p>
+<p class="text-on-surface-variant text-sm mb-4">Werde das nächste Erfolgsbeispiel.</p>
 <a href="#anfrage" class="kinetic-gradient text-white font-bold px-5 py-3 rounded-full text-sm">JETZT ANFRAGEN</a>
 </div>
 </div>
@@ -408,20 +488,20 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 </section>
 
 <!-- Full Service -->
-<section class="py-10 md:py-16 bg-surface-container-low">
+<section class="py-10 md:py-16">
 <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
 <div class="min-w-0">
-<h2 class="font-headline text-2xl md:text-4xl font-extrabold tracking-tight mb-4">Full Service E-Commerce Agentur Schweiz: alles aus einer Hand</h2>
+<h2 class="font-headline text-2xl md:text-4xl font-extrabold tracking-tight mb-4">Full Service E-Commerce Agentur Schweiz</h2>
 <div class="space-y-4 text-on-surface-variant text-base leading-relaxed">
-<p>Viele kleine Unternehmen arbeiten mit mehreren Dienstleistern gleichzeitig: einer für die Website, einer für SEO, ein anderer für Social Media. Das kostet viel, und niemand hat das Gesamtbild im Blick.</p>
-<p>Bei mir ist das anders. Ich kümmere mich um Dein ganzes digitales Setup, von der Website über SEO und GEO bis zu Social Media und Automationen. Wo es Spezialisten braucht, hole ich sie aus meinem Partnernetzwerk dazu.</p>
-<p>So wird der Einstieg für kleine Unternehmen realistisch: ein Ansprechpartner, eine Strategie und kein Koordinationsaufwand für Dich.</p>
+<p>Viele kleine Unternehmen arbeiten mit 3, 4 oder 5 verschiedenen Dienstleistern gleichzeitig: einer für die Website, einer für SEO, ein anderer für Social Media. Das Ergebnis sind hohe Kosten, schlechte Abstimmung und niemand, der das Gesamtbild im Blick hat.</p>
+<p>Bei e-commotion ist das anders. Ich übernehme die Koordination des gesamten digitalen Setups, von der Website über SEO und GEO bis zu Social Media und Automationen. Und wo Spezialisten sinnvoll sind, bringe ich mein Partnernetzwerk mit: geprüft, erfahren und direkt eingebunden.</p>
+<p>Das macht den Einstieg für kleine Unternehmen realistisch, ohne fünf separate Agenturverträge und ohne Budget, das sofort ausgereizt ist.</p>
 </div>
 <a href="/kontakt/" class="hidden md:inline-flex mt-8 kinetic-gradient text-white font-bold px-8 py-4 rounded-full items-center gap-2 group">KOSTENLOS BERATEN LASSEN<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" aria-hidden="true">arrow_forward</span></a>
 </div>
 <div class="swipe min-w-0">
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Ein Ansprechpartner statt fünf</h3><p class="text-on-surface-variant text-sm leading-relaxed">Kein Abstimmungschaos zwischen verschiedenen Agenturen. Du redest mit mir, ich koordiniere den Rest.</p></div></div>
-<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">savings</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Bezahlbar ohne Qualitätsverlust</h3><p class="text-on-surface-variant text-sm leading-relaxed">Grosse Agenturen haben grosse Overheadkosten. Bei mir zahlst Du für Leistung, nicht für Hierarchien.</p></div></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Ein Ansprechpartner statt fünf</h3><p class="text-on-surface-variant text-sm leading-relaxed">Kein Abstimmungschaos zwischen verschiedenen Agenturen. Du hast einen direkten Ansprechpartner, und ich koordiniere alles andere.</p></div></div>
+<div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">savings</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Bezahlbarer Einstieg ohne Qualitätsverlust</h3><p class="text-on-surface-variant text-sm leading-relaxed">Grosse Agenturen haben grosse Overheadkosten. Bei e-commotion zahlst Du für Leistung, nicht für Hierarchien.</p></div></div>
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">account_tree</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Eine Strategie, die zusammenhängt</h3><p class="text-on-surface-variant text-sm leading-relaxed">SEO, Social Media und Website sollen sich gegenseitig stärken. Ich denke alle Kanäle zusammen.</p></div></div>
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">groups</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Partnernetzwerk für Spezialthemen</h3><p class="text-on-surface-variant text-sm leading-relaxed">Wo Spezialisten sinnvoll sind, bringe ich erfahrene Partner mit, geprüft und direkt eingebunden.</p></div></div>
 <div class="bg-white rounded-2xl p-5 md:p-6 border border-outline-variant/20 md:flex items-start gap-5"><div class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mb-4 md:mb-0"><span class="material-symbols-outlined text-primary" aria-hidden="true">rocket_launch</span></div><div><h3 class="font-headline font-bold text-lg mb-1">Vom ersten Gespräch bis zum Launch</h3><p class="text-on-surface-variant text-sm leading-relaxed">Ich begleite Dich vom ersten Briefing, bis Dein Shop oder Deine Webseite live ist.</p></div></div>
@@ -430,12 +510,12 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 </section>
 
 <!-- Dienstleistungen -->
-<section class="py-10 md:py-16">
+<section class="py-10 md:py-16 bg-surface-container-low">
 <div class="max-w-7xl mx-auto px-6 md:px-8">
 <div class="flex flex-col md:flex-row justify-between md:items-end mb-8 gap-4">
 <div class="max-w-2xl">
 <h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-3">Meine Dienstleistungen im Überblick</h2>
-<p class="text-on-surface-variant">Von SEO über Webseiten bis zur Kundenbindung: Das kann ich für Dich übernehmen.</p>
+<p class="text-on-surface-variant">Von SEO über Social Media bis zur Kundenbindung. Alle Details findest Du auf der Dienstleistungsseite.</p>
 </div>
 <a href="/leistungen/" class="text-primary font-bold font-label text-sm hover:underline shrink-0">Alle Dienstleistungen →</a>
 </div>
@@ -448,12 +528,12 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <a href="/geo/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">auto_awesome</span>
 <h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">GEO-Optimierung</h3>
-<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Sichtbar bei ChatGPT, Perplexity und Google AI Overviews: Ich bereite Deine Inhalte so auf, dass KI-Systeme sie verstehen.</p>
+<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Sichtbar bei ChatGPT, Perplexity und Google AI Overviews. Die Suche der Zukunft heute angehen.</p>
 </a>
 <a href="/conversion-rate-optimierung/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">trending_up</span>
 <h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">Conversion-Optimierung</h3>
-<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Mehr Käufe aus dem gleichen Traffic, durch gezielte Verbesserungen an Produktseiten und Checkout.</p>
+<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Mehr Käufer aus dem gleichen Traffic durch gezielte Optimierungen.</p>
 </a>
 <a href="/webseiten-erstellen/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">web</span>
@@ -463,7 +543,7 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <a href="/kundenbindung/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">loyalty</span>
 <h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">Kundenbindung</h3>
-<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Nach dem Kauf ist vor dem Kauf: Kundschaft halten und regelmässig zurückbringen.</p>
+<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Nach dem Kauf ist vor dem Kauf: Kunden halten und regelmässig zurückbringen.</p>
 </a>
 <a href="/ai-tools/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">smart_toy</span>
@@ -478,49 +558,63 @@ document.getElementById('anfrage').addEventListener('submit',async function(e){
 <a href="/ux-ui/" class="bg-white rounded-xl p-4 md:p-6 border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/40 transition-colors block group">
 <span class="material-symbols-outlined text-primary text-2xl md:text-3xl mb-2 md:mb-4 block" aria-hidden="true">palette</span>
 <h3 class="font-headline text-sm md:text-lg font-bold md:mb-2 group-hover:text-primary transition-colors">UX/UI Design</h3>
-<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Shops, die nicht nur gut aussehen, sondern auch verkaufen.</p>
+<p class="hidden md:block text-on-surface-variant text-sm leading-relaxed">Shops, die nicht nur gut aussehen, sondern auch konvertieren.</p>
 </a>
 </div>
 </div>
 </section>
 
-<!-- Über mich -->
-<section class="py-10 md:py-16 bg-surface-container-low">
-<div class="max-w-4xl mx-auto px-6 md:px-8 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10">
-<img src="/rico.jpeg" alt="Rico Thalparpan, Inhaber von e-commotion.ch" width="305" height="374" loading="lazy" class="w-36 md:w-56 h-auto rounded-2xl shrink-0"/>
-<div>
-<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-4">Hoi, ich bin Rico</h2>
-<div class="space-y-3 text-on-surface-variant leading-relaxed">
-<p>Ich bin gelernter Detailhandelsfachmann EFZ und E-Commerce Spezialist mit eidg. Fachausweis. Mehrere Onlineshops durfte ich von früh an begleiten. Seit Februar 2025 führe ich e-commotion von Bonstetten bei Zürich aus.</p>
-<p>Ich höre zu, sage Dir ehrlich, was sich lohnt, und setze es selbst um.</p>
+<!-- FAQ -->
+<section id="faq" class="py-12 md:py-20 scroll-mt-16">
+<div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+<div class="lg:col-span-4 lg:sticky lg:top-28">
+<h2 class="text-3xl md:text-5xl font-extrabold font-headline tracking-tight mb-4">Häufige Fragen zu SEO, GEO und Webseiten</h2>
+<p class="text-on-surface-variant leading-relaxed mb-6">Kurz und ohne Fachjargon beantwortet. Deine Frage ist nicht dabei? Schreib mir einfach.</p>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-3"><a href="#anfrage" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">FRAGE STELLEN</a>
+<a href="/faq/" class="text-primary font-bold text-sm hover:underline">Alle Fragen →</a></div>
 </div>
-<div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
-<a href="#anfrage" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">SCHREIB MIR</a>
-<a href="/ueber/" class="text-primary font-bold text-sm hover:underline">Mehr über mich →</a>
-</div>
+<div class="lg:col-span-8 space-y-3">
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6" open><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Was kostet eine Webseite oder SEO-Optimierung?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Das hängt vom Umfang ab. Ein einmaliger SEO-Audit ist günstiger als eine laufende Betreuung, eine kleine Webseite günstiger als ein Onlineshop. Im kostenlosen Erstgespräch klären wir, was Du brauchst, danach bekommst Du ein individuelles Angebot.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Wie läuft eine Zusammenarbeit mit e-commotion ab?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Wir starten mit einem kostenlosen Erstgespräch. Ich lerne Deinen Betrieb und Deine Ziele kennen und mache Dir ein konkretes Angebot. Nach Deiner Zusage arbeiten wir direkt zusammen, ohne Zwischenhändler.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Was ist SEO und wann wirkt es?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">SEO (Search Engine Optimization) macht Deine Webseite auf Google besser sichtbar. Erste Verbesserungen sind oft nach 4 bis 8 Wochen zu sehen, deutliche Rankinggewinne typischerweise nach 3 bis 6 Monaten.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Was ist GEO-Optimierung?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">GEO (Generative Engine Optimization) bereitet Deine Inhalte so auf, dass KI-Suchen wie ChatGPT, Perplexity und Google AI Overviews sie verstehen und als Quelle nennen können. Garantieren lässt sich eine Nennung nicht, aber die Chancen steigen mit klaren, gut strukturierten Inhalten.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Brauche ich SEO oder GEO?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Am besten beides. SEO optimiert für Rankings auf Google, GEO für Antworten von KI-Assistenten. Die beiden ergänzen sich, denn gute Struktur und klare Inhalte helfen bei beidem.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Kann ich meine Webseite später selbst bearbeiten?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Ja, wenn Du das möchtest. Ich kann Deine Webseite mit einem CMS bauen, damit Du Texte und Bilder selbständig pflegst, wie bei Holzdesign Louis.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Für wen ist e-commotion geeignet?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Für Schweizer KMU und Onlineshops, die wachsen wollen, vom 1-Mann-Betrieb bis zum etablierten Shop. Ich helfe dort, wo der grösste Hebel liegt.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Arbeitet Rico alleine oder mit einem Team?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Ich führe e-commotion alleine und bin Dein Ansprechpartner, von der ersten Anfrage bis zur Umsetzung. Wo es Spezialisten braucht, hole ich geprüfte Partner dazu und koordiniere sie für Dich.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Bietest Du auch laufende Betreuung an?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Ja. Neben Einzelprojekten betreue ich SEO, GEO und Conversion-Optimierung auch laufend. Die Details besprechen wir im Erstgespräch.</p></details>
+<details class="group bg-surface-container-low open:bg-surface-container-high rounded-xl px-5 md:px-6"><summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Wie schnell erhalte ich eine Antwort?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed pb-5 max-w-[68ch]">Innert 24 Stunden, in der Regel noch am gleichen Tag.</p></details>
 </div>
 </div>
 </section>
 
-<!-- FAQ -->
-<section class="py-10 md:py-16">
-<div class="max-w-3xl mx-auto px-6 md:px-8">
-<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-6">Häufige Fragen</h2>
-<details class="group border-t border-outline-variant/30 py-4"><summary class="flex justify-between items-center gap-4 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Wie läuft eine Zusammenarbeit mit e-commotion ab?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed mt-3">Wir starten mit einem kostenlosen Erstgespräch. Ich lerne Deinen Betrieb, Deine Ziele und Herausforderungen kennen. Danach bekommst Du ein konkretes Angebot. Nach Deiner Zusage arbeiten wir direkt zusammen, ohne Zwischenhändler.</p></details>
-<details class="group border-t border-outline-variant/30 py-4"><summary class="flex justify-between items-center gap-4 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Für wen ist e-commotion geeignet?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed mt-3">Für Schweizer KMU und Onlineshops, die messbar wachsen wollen, egal ob gerade gestartet oder bereits etabliert. Ich helfe dort, wo der grösste Hebel liegt.</p></details>
-<details class="group border-t border-outline-variant/30 py-4"><summary class="flex justify-between items-center gap-4 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Was kostet die Zusammenarbeit?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed mt-3">Das Erstgespräch ist kostenlos und unverbindlich. Die Kosten hängen vom Umfang ab, darum erstelle ich Dir danach ein individuelles Angebot.</p></details>
-<details class="group border-t border-outline-variant/30 py-4"><summary class="flex justify-between items-center gap-4 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Was ist der Unterschied zwischen SEO und GEO?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed mt-3">SEO optimiert Deine Seite für Rankings auf Google. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Perplexity Dich als vertrauenswürdige Quelle nennen können. Beides ergänzt sich.</p></details>
-<details class="group border-t border-outline-variant/30 py-4"><summary class="flex justify-between items-center gap-4 cursor-pointer list-none"><h3 class="font-headline font-bold text-base md:text-lg">Wie schnell erhalte ich eine Antwort?</h3><span class="material-symbols-outlined text-primary shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span></summary><p class="text-on-surface-variant leading-relaxed mt-3">Innert 24 Stunden, in der Regel noch am gleichen Tag.</p></details>
-<p class="mt-6"><a href="/faq/" class="text-primary font-bold text-sm hover:underline">Alle Fragen und Antworten →</a></p>
+<!-- Über mich -->
+<section class="py-12 md:py-20 bg-surface-container-low">
+<div class="max-w-5xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-[300px_1fr] items-center gap-8 md:gap-14">
+<img src="/rico.jpeg" alt="Rico Thalparpan, Inhaber von e-commotion.ch" width="305" height="374" loading="lazy" class="w-48 md:w-full h-auto rounded-2xl shadow-[14px_14px_0_#7a0fc4]"/>
+<div>
+<h2 class="text-2xl md:text-4xl font-extrabold font-headline tracking-tight mb-4">Wer hinter e-commotion steckt</h2>
+<div class="space-y-3 text-on-surface-variant leading-relaxed">
+<p>Ich bin Rico Thalparpan, Gründer und Inhaber von e-commotion. Ich durfte mehrere Onlineshops von früh an begleiten und habe hautnah erlebt, wie junge Unternehmen wachsen, sich verändern und international werden.</p>
+<p>Angefangen habe ich im Detailhandel. Der stationäre Handel hat mir ein gutes Gespür für Kunden und Verkauf mitgegeben, das ich bis heute im E-Commerce anwende.</p>
 </div>
+<ul class="mt-5 space-y-2 font-bold text-sm md:text-base">
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>E-Commerce Spezialist mit eidg. Fachausweis</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Über 4 Jahre Praxis als E-Commerce Manager</li>
+<li class="flex gap-3"><span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>Detailhandelsfachmann EFZ</li>
+</ul>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-7">
+<a href="#anfrage" class="kinetic-gradient text-white font-bold px-6 py-3 rounded-full text-sm">SCHREIB MIR</a>
+<a href="/ueber/" class="text-primary font-bold text-sm hover:underline">Mehr über mich →</a>
+</div></div></div>
 </section>
 
 <!-- Abschluss -->
-<section class="py-12 md:py-20 bg-surface-container-low">
+<section class="violett text-white py-14 md:py-24">
 <div class="max-w-4xl mx-auto px-6 md:px-8 text-center">
-<h2 class="text-2xl md:text-5xl font-extrabold font-headline tracking-tighter mb-4">Lass uns über Dein Projekt reden</h2>
-<p class="text-base md:text-xl text-on-surface-variant mb-8 max-w-2xl mx-auto leading-relaxed">Im Erstgespräch schauen wir gemeinsam, wo bei Dir der grösste Hebel liegt. Kostenlos und unverbindlich.</p>
-<a href="/kontakt/" class="kinetic-gradient text-white font-bold px-8 md:px-12 py-4 md:py-5 rounded-full text-base md:text-lg inline-block">JETZT KOSTENLOS BERATEN LASSEN</a>
+<h2 class="text-3xl md:text-6xl font-extrabold font-headline tracking-tight mb-4">Bereit, Deinen Shop auf das nächste Level zu heben?</h2>
+<p class="text-base md:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">Lass uns gemeinsam herausfinden, wo der grösste Hebel in Deinem Shop liegt und wie ich Dir helfen kann, dauerhaft zu wachsen.</p>
+<a href="/kontakt/" class="bg-white text-primary hover:bg-surface-container-high transition-colors font-bold px-8 md:px-12 py-4 md:py-5 rounded-full text-base md:text-lg inline-block">JETZT KOSTENLOS BERATEN LASSEN</a>
 </div>
 </section>
 </main>
