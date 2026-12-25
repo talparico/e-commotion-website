@@ -57,6 +57,27 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#ffffff","ba
         :focus-visible { outline: 3px solid #7a0fc4; outline-offset: 2px }
         /* Offenes Menü lässt sich scrollen */
         #mobile-menu { max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px); overflow-y: auto; overscroll-behavior: contain }
+        /* Projekte: Webseiten im Fenster und auf dem Handy, blättern per Hover oder Knopf */
+        .projekt { scroll-margin-top: 84px; position: relative; padding: 0 0 34px; --h: 400px; --m: 270px }
+        .projekt .bild { overflow: hidden }
+        .projekt img { width: 100%; height: auto; display: block; transition: transform 1.2s ease }
+        .fenster { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(60,0,110,.22); width: 94% }
+        .fenster .bild { height: var(--h) }
+        .leiste { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #ece4f4 }
+        .leiste i { width: 10px; height: 10px; border-radius: 50%; background: #b9a6cc }
+        .leiste span { margin-left: 10px; font-size: 13px; color: #5b5566 }
+        .handy { position: absolute; right: 0; bottom: 0; width: 22%; min-width: 104px; max-width: 150px; border: 5px solid #17131f; border-radius: 20px; overflow: hidden; background: #17131f; box-shadow: 0 18px 40px rgba(20,0,40,.4) }
+        .handy .bild { height: var(--m); border-radius: 14px }
+        .laeuft img { transition: transform 10s linear }
+        .laeuft .fenster img { transform: translateY(calc(-100% + var(--h))) }
+        .laeuft .handy img { transform: translateY(calc(-100% + var(--m))) }
+        @media (hover: hover) {
+            .projekt:hover img { transition: transform 10s linear }
+            .projekt:hover .fenster img { transform: translateY(calc(-100% + var(--h))) }
+            .projekt:hover .handy img { transform: translateY(calc(-100% + var(--m))) }
+        }
+        @media (max-width: 767px) { .projekt { --h: 230px; --m: 190px } }
+        @media (prefers-reduced-motion: reduce) { .projekt img, .laeuft img, .projekt:hover img { transition: none } }
         /* Handy: Einstieg und Abschnittstitel mittig, Fliesstext linksbündig */
         @media (max-width: 767px) {
             main > section:first-of-type, main > section > h2, main > section > div > h2, main > section > h2 + p, main > section > div > h2 + p { text-align: center }
@@ -165,195 +186,57 @@ document.addEventListener('click',function(e){const wrapper=document.getElementB
 <h1 class="font-headline text-[1.75rem] min-[380px]:text-4xl md:text-6xl font-extrabold tracking-tighter leading-tight mb-6">
 Erfolgsgeschichten &amp; Projekte
 </h1>
-<p class="text-on-surface-variant text-lg max-w-xl">
-Echte Projekte, messbare Resultate. Hier findest Du eine Auswahl meiner Arbeiten – von der Strategie bis zur Umsetzung.
+<p class="text-on-surface-variant text-lg max-w-xl" style="text-wrap:balance">
+Echte Projekte für echte Betriebe. Blättere die Webseiten gleich hier durch.
 </p>
 </div>
 </section>
-<!-- Projekte Grid -->
-<section class="max-w-7xl mx-auto px-8 mb-8">
-<div class="flex flex-col gap-8">
-
-<!-- GEO Projekt – volle Breite -->
-<!-- Holzdesign Louis Projekt -->
-<div class="bg-surface-container rounded-xl border border-outline-variant/20 overflow-hidden hover:border-primary/30 transition-colors duration-300">
-<div class="p-4 min-[380px]:p-6 md:p-10">
-
-<!-- Header -->
-<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-<div class="flex items-center gap-4">
-<div class="bg-white rounded-xl p-1 md:p-3 flex items-center justify-center shrink-0 w-24 md:w-32 h-20 overflow-hidden">
-<img src="/holzdesign-louis-logo.png" alt="Holzdesign Louis Logo" class="w-full h-full object-contain"/>
+<!-- Projekte -->
+<section class="max-w-7xl mx-auto px-6 md:px-8 pb-6">
+<div class="space-y-20 md:space-y-28">
+<article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+<div class="projekt lg:col-span-7 lg:sticky lg:top-28" id="projekt-louis">
+<div class="fenster"><p class="leiste" aria-hidden="true"><i></i><i></i><i></i><span>holzdesign-louis.ch</span></p><div class="bild"><img src="/bilder/holzdesign-louis-computer.webp" alt="Startseite von Holzdesign Louis auf dem Computer" width="1100" height="2900"/></div></div>
+<div class="handy"><div class="bild"><img src="/bilder/holzdesign-louis-handy.webp" alt="Startseite von Holzdesign Louis auf dem Handy" width="420" height="2600"/></div></div>
 </div>
-<div class="min-w-0">
-<h2 class="font-headline text-lg min-[380px]:text-xl md:text-2xl font-extrabold mb-0.5">Holzdesign Louis</h2>
-<a href="https://www.holzdesign-louis.ch" target="_blank" rel="noopener" class="text-primary text-xs sm:text-sm font-label hover:underline flex flex-wrap items-center gap-1 break-all">www.holzdesign-louis.ch <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+<div class="lg:col-span-5">
+<p class="text-primary font-bold text-sm mb-1 text-center lg:text-left">Schreinerei, St. Gallen</p>
+<h2 class="font-headline font-extrabold text-2xl md:text-4xl tracking-tight mb-3 text-center lg:text-left">Holzdesign Louis</h2>
+<p class="text-on-surface-variant md:text-lg leading-relaxed mb-6">Eine Webseite für eine Schreinerei, von Grund auf aufgebaut. Grosse Bilder zeigen das Handwerk, und neue Referenzen erfasst der Betrieb selbst.</p>
+<div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
+<button type="button" aria-pressed="false" aria-controls="projekt-louis" data-projekt="projekt-louis" class="kinetic-gradient text-white font-bold px-5 py-3 rounded-full text-sm flex items-center gap-2"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">play_arrow</span><span>Seite durchblättern</span></button>
+<a href="https://www.holzdesign-louis.ch" target="_blank" rel="noopener" class="bg-white text-primary border border-primary/40 hover:border-primary transition-colors font-bold px-5 py-3 rounded-full text-sm">Webseite besuchen</a>
 </div>
+<ul class="border-b border-outline-variant/30">
+<li class="border-t border-outline-variant/30 py-4"><h3 class="font-headline font-bold mb-1">Inhalte selbst pflegen</h3><p class="text-on-surface-variant leading-relaxed">Texte und Bilder ändert der Kunde über ein einfaches CMS, ganz ohne technisches Vorwissen.</p></li>
+<li class="border-t border-outline-variant/30 py-4"><h3 class="font-headline font-bold mb-1">Keine laufenden Kosten</h3><p class="text-on-surface-variant leading-relaxed">Der Betrieb der Webseite und des CMS ist für den Kunden kostenlos.</p></li>
+<li class="border-t border-outline-variant/30 py-4"><h3 class="font-headline font-bold mb-1">Auf jedem Gerät gut lesbar</h3><p class="text-on-surface-variant leading-relaxed">Schnell geladen und für Handy wie Computer optimiert.</p></li>
+</ul>
+<p class="mt-5 text-on-surface-variant leading-relaxed"><strong class="text-on-surface">Nächster Schritt:</strong> SEO und GEO, damit Holzdesign Louis auch bei Google und in KI-Suchen gefunden wird.</p>
 </div>
-<div class="flex flex-wrap gap-2">
-<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-label uppercase tracking-widest">Webseite erstellt</span>
-<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-label uppercase tracking-widest">CMS integriert</span>
-<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-label uppercase tracking-widest">SEO in Planung</span>
+</article>
+<article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+<div class="projekt lg:col-span-7 lg:sticky lg:top-28 lg:order-2" id="projekt-hecht">
+<div class="fenster"><p class="leiste" aria-hidden="true"><i></i><i></i><i></i><span>hauswartung-hecht.ch</span></p><div class="bild"><img src="/bilder/hauswartung-hecht-computer.webp" alt="Startseite von Hauswartung Hecht auf dem Computer" loading="lazy" width="1100" height="2900"/></div></div>
+<div class="handy"><div class="bild"><img src="/bilder/hauswartung-hecht-handy.webp" alt="Startseite von Hauswartung Hecht auf dem Handy" loading="lazy" width="420" height="2600"/></div></div>
 </div>
+<div class="lg:col-span-5">
+<p class="text-primary font-bold text-sm mb-1 text-center lg:text-left">Hauswartung, Zentralschweiz</p>
+<h2 class="font-headline font-extrabold text-2xl md:text-4xl tracking-tight mb-3 text-center lg:text-left">Hauswartung Hecht</h2>
+<p class="text-on-surface-variant md:text-lg leading-relaxed mb-6">Eine Webseite für einen 1-Mann-Betrieb, auf Mass zugeschnitten. Leistungen, Einsatzgebiet und Kontakt sind auf einen Blick erfassbar.</p>
+<div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
+<button type="button" aria-pressed="false" aria-controls="projekt-hecht" data-projekt="projekt-hecht" class="kinetic-gradient text-white font-bold px-5 py-3 rounded-full text-sm flex items-center gap-2"><span class="material-symbols-outlined" style="font-size:20px" aria-hidden="true">play_arrow</span><span>Seite durchblättern</span></button>
+<a href="https://www.hauswartung-hecht.ch" target="_blank" rel="noopener" class="bg-white text-primary border border-primary/40 hover:border-primary transition-colors font-bold px-5 py-3 rounded-full text-sm">Webseite besuchen</a>
 </div>
-
-<!-- Description -->
-<p class="text-on-surface-variant leading-relaxed mb-8 max-w-4xl">Für Holzdesign Louis habe ich eine professionelle Webseite von Grund auf aufgebaut und ein CMS integriert damit der Kunde seine Inhalte selbständig pflegen kann – ohne technisches Vorwissen. Das Hosting läuft über GitHub Pages, das CMS ist kostenlos und vollständig eingerichtet. Der Betrieb der Webseite und des CMS ist für den Kunden komplett kostenlos – keine laufenden Kosten. Als nächsten Schritt gehen wir gemeinsam SEO und GEO-Optimierung an, um die Webseite auch bei Google nachhaltig sichtbar zu machen.</p>
-
-<!-- Mobile carousel -->
-<div class="md:hidden overflow-hidden mb-6" id="cardA-wrapper">
-<div class="flex transition-transform duration-300" id="cardA-carousel">
-<div class="min-w-full px-1">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 h-full">
-<span class="material-symbols-outlined text-primary mb-3 block">language</span>
-<h3 class="font-headline font-bold mb-1">Webseite erstellt</h3>
-<p class="text-on-surface-variant text-sm">Professionelle Webseite von Grund auf – mobiloptimiert, schnell und auf das Handwerk abgestimmt.</p>
+<ul class="border-b border-outline-variant/30">
+<li class="border-t border-outline-variant/30 py-4"><h3 class="font-headline font-bold mb-1">Bereit für den Alltag</h3><p class="text-on-surface-variant leading-relaxed">Die Adresse passt auf Visitenkarten, Fahrzeuge und Flyer und führt direkt zum Kontakt.</p></li>
+<li class="border-t border-outline-variant/30 py-4"><h3 class="font-headline font-bold mb-1">Änderungen übernehme ich</h3><p class="text-on-surface-variant leading-relaxed">Die Seite kommt ohne CMS aus. Eine kurze Nachricht genügt, und ich passe sie an.</p></li>
+<li class="border-t border-outline-variant/30 py-4"><h3 class="font-headline font-bold mb-1">Auf jedem Gerät gut lesbar</h3><p class="text-on-surface-variant leading-relaxed">Schnell geladen und für Handy wie Computer optimiert.</p></li>
+</ul>
+<p class="mt-5 text-on-surface-variant leading-relaxed"><strong class="text-on-surface">Nächster Schritt:</strong> SEO, damit der Betrieb bei lokalen Suchanfragen wie «Hauswart Zürich» oder «Hauswartung Aargau» erscheint.</p>
 </div>
+</article>
 </div>
-<div class="min-w-full px-1">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 h-full">
-<span class="material-symbols-outlined text-primary mb-3 block">edit_note</span>
-<h3 class="font-headline font-bold mb-1">CMS angebunden</h3>
-<p class="text-on-surface-variant text-sm">Der Kunde pflegt Inhalte selbständig – ohne Programmierkenntnisse und ohne Abhängigkeit.</p>
-</div>
-</div>
-<div class="min-w-full px-1">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 h-full">
-<span class="material-symbols-outlined text-primary mb-3 block">savings</span>
-<h3 class="font-headline font-bold mb-1">Minimale Kosten</h3>
-<p class="text-on-surface-variant text-sm">Hosting via GitHub Pages und CMS sind komplett kostenlos – keine laufenden Kosten.</p>
-</div>
-</div>
-</div>
-<div class="flex justify-center gap-2 mt-3"><button onclick="goCardA(0)" class="w-6 h-1.5 rounded-full bg-primary transition-all cardA-dot"></button><button onclick="goCardA(1)" class="w-2 h-1.5 rounded-full bg-outline-variant/50 transition-all cardA-dot"></button><button onclick="goCardA(2)" class="w-2 h-1.5 rounded-full bg-outline-variant/50 transition-all cardA-dot"></button></div>
-</div>
-<script>
-let ccA=0;
-function goCardA(i){ccA=i;document.getElementById('cardA-carousel').style.transform='translateX(-'+i*100+'%)';document.querySelectorAll('.cardA-dot').forEach((d,idx)=>{d.classList.toggle('bg-primary',idx===i);d.classList.toggle('w-6',idx===i);d.classList.toggle('bg-outline-variant/50',idx!==i);d.classList.toggle('w-2',idx!==i);});}
-const cwA=document.getElementById('cardA-wrapper');
-let csA=0;
-cwA.addEventListener('touchstart',e=>{csA=e.touches[0].clientX;});
-cwA.addEventListener('touchend',e=>{const d=csA-e.changedTouches[0].clientX;if(Math.abs(d)>40){goCardA(d>0?Math.min(ccA+1,2):Math.max(ccA-1,0));}});
-</script>
-<!-- Desktop grid -->
-<div class="hidden md:grid md:grid-cols-3 gap-4 mb-6">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-3 block">language</span>
-<h3 class="font-headline font-bold mb-1">Webseite erstellt</h3>
-<p class="text-on-surface-variant text-sm">Professionelle Webseite von Grund auf – mobiloptimiert, schnell und auf das Handwerk abgestimmt.</p>
-</div>
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-3 block">edit_note</span>
-<h3 class="font-headline font-bold mb-1">CMS angebunden</h3>
-<p class="text-on-surface-variant text-sm">Der Kunde pflegt Inhalte selbständig – ohne Programmierkenntnisse und ohne Abhängigkeit.</p>
-</div>
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-3 block">savings</span>
-<h3 class="font-headline font-bold mb-1">Minimale Kosten</h3>
-<p class="text-on-surface-variant text-sm">Hosting via GitHub Pages und CMS sind komplett kostenlos – keine laufenden Kosten.</p>
-</div>
-</div>
-<div class="bg-surface-container-highest rounded-xl p-5 border border-primary/20 flex items-start gap-4">
-<span class="material-symbols-outlined text-primary mt-0.5 shrink-0">rocket_launch</span>
-<div>
-<h3 class="font-headline font-bold mb-1">Nächster Schritt: SEO & GEO-Optimierung</h3>
-<p class="text-on-surface-variant text-sm leading-relaxed">In einem weiteren Schritt optimiere ich die Webseite für Google und KI-Suchen – damit Holzdesign Louis auch organisch gefunden wird und langfristig Neukunden gewinnt.</p>
-</div>
-</div>
-
-</div>
-</div>
-
-
-<!-- Hauswartung Hecht Projekt -->
-<div class="bg-surface-container rounded-xl border border-outline-variant/20 overflow-hidden hover:border-primary/30 transition-colors duration-300 w-full mt-8">
-<div class="p-4 min-[380px]:p-6 md:p-10">
-
-<!-- Header -->
-<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-<div class="flex items-center gap-4">
-<div class="bg-white rounded-xl p-1 md:p-3 flex items-center justify-center shrink-0 w-24 md:w-32 h-20 overflow-hidden">
-<img src="/hauswartung-hecht-logo.png" alt="Hauswartung Hecht Logo" class="w-full h-full object-contain"/>
-</div>
-<div class="min-w-0">
-<h2 class="font-headline text-lg min-[380px]:text-xl md:text-2xl font-extrabold mb-0.5">Hauswartung Hecht</h2>
-<a href="https://www.hauswartung-hecht.ch" target="_blank" rel="noopener" class="text-primary text-xs sm:text-sm font-label hover:underline flex flex-wrap items-center gap-1 break-all">www.hauswartung-hecht.ch <span class="material-symbols-outlined text-sm">open_in_new</span></a>
-</div>
-</div>
-<div class="flex flex-wrap gap-2">
-<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-label uppercase tracking-widest">Webseite erstellt</span>
-<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-label uppercase tracking-widest">Visitenkarten-ready</span>
-<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-label uppercase tracking-widest">SEO in Planung</span>
-</div>
-</div>
-
-<!-- Description -->
-<p class="text-on-surface-variant leading-relaxed mb-8 max-w-4xl">Für Hauswartung Hecht habe ich eine professionelle Webseite von Grund auf erstellt – auf Mass zugeschnitten für einen 1-Mann-Betrieb in der Zentralschweiz. Die Seite steht, ist live und kann direkt auf Visitenkarten und Marketingmaterialien platziert werden. In einem nächsten Schritt geht es in die Optimierung: SEO und Sichtbarkeit bei Google damit der Betrieb online wächst.</p>
-
-<!-- Mobile carousel -->
-<div class="md:hidden overflow-hidden mb-6" id="cardB-wrapper">
-<div class="flex transition-transform duration-300" id="cardB-carousel">
-<div class="min-w-full px-1">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 h-full">
-<span class="material-symbols-outlined text-primary mb-3 block">language</span>
-<h3 class="font-headline font-bold mb-1">Webseite erstellt</h3>
-<p class="text-on-surface-variant text-sm">Professionelle Website für einen Hauswart-Betrieb – mobiloptimiert, schnell und auf die Zielgruppe ausgerichtet.</p>
-</div>
-</div>
-<div class="min-w-full px-1">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 h-full">
-<span class="material-symbols-outlined text-primary mb-3 block">contact_page</span>
-<h3 class="font-headline font-bold mb-1">Visitenkarten-ready</h3>
-<p class="text-on-surface-variant text-sm">Die Basis steht – die Website kann sofort auf Visitenkarten, Fahrzeugen und Flyern eingesetzt werden.</p>
-</div>
-</div>
-<div class="min-w-full px-1">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 h-full">
-<span class="material-symbols-outlined text-primary mb-3 block">rocket_launch</span>
-<h3 class="font-headline font-bold mb-1">Ohne CMS</h3>
-<p class="text-on-surface-variant text-sm">Die Seite läuft ohne CMS – Änderungen werden direkt durch e-commotion vorgenommen. Einfach, schnell, sauber.</p>
-</div>
-</div>
-</div>
-<div class="flex justify-center gap-2 mt-3"><button onclick="goCardB(0)" class="w-6 h-1.5 rounded-full bg-primary transition-all cardB-dot"></button><button onclick="goCardB(1)" class="w-2 h-1.5 rounded-full bg-outline-variant/50 transition-all cardB-dot"></button><button onclick="goCardB(2)" class="w-2 h-1.5 rounded-full bg-outline-variant/50 transition-all cardB-dot"></button></div>
-</div>
-<script>
-let ccB=0;
-function goCardB(i){ccB=i;document.getElementById('cardB-carousel').style.transform='translateX(-'+i*100+'%)';document.querySelectorAll('.cardB-dot').forEach((d,idx)=>{d.classList.toggle('bg-primary',idx===i);d.classList.toggle('w-6',idx===i);d.classList.toggle('bg-outline-variant/50',idx!==i);d.classList.toggle('w-2',idx!==i);});}
-const cwB=document.getElementById('cardB-wrapper');
-let csB=0;
-cwB.addEventListener('touchstart',e=>{csB=e.touches[0].clientX;});
-cwB.addEventListener('touchend',e=>{const d=csB-e.changedTouches[0].clientX;if(Math.abs(d)>40){goCardB(d>0?Math.min(ccB+1,2):Math.max(ccB-1,0));}});
-</script>
-<!-- Desktop grid -->
-<div class="hidden md:grid md:grid-cols-3 gap-4 mb-6">
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-3 block">language</span>
-<h3 class="font-headline font-bold mb-1">Webseite erstellt</h3>
-<p class="text-on-surface-variant text-sm">Professionelle Website für einen Hauswart-Betrieb – mobiloptimiert, schnell und auf die Zielgruppe ausgerichtet.</p>
-</div>
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-3 block">contact_page</span>
-<h3 class="font-headline font-bold mb-1">Visitenkarten-ready</h3>
-<p class="text-on-surface-variant text-sm">Die Basis steht – die Website kann sofort auf Visitenkarten, Fahrzeugen und Flyern eingesetzt werden.</p>
-</div>
-<div class="bg-surface-container-high rounded-xl p-5 border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-3 block">rocket_launch</span>
-<h3 class="font-headline font-bold mb-1">Ohne CMS</h3>
-<p class="text-on-surface-variant text-sm">Die Seite läuft ohne CMS – Änderungen werden direkt durch e-commotion vorgenommen. Einfach, schnell, sauber.</p>
-</div>
-</div>
-<div class="bg-surface-container-highest rounded-xl p-5 border border-primary/20 flex items-start gap-4">
-<span class="material-symbols-outlined text-primary mt-0.5 shrink-0">trending_up</span>
-<div>
-<h3 class="font-headline font-bold mb-1">Nächster Schritt: SEO & Sichtbarkeit</h3>
-<p class="text-on-surface-variant text-sm leading-relaxed">Die technische Basis ist gelegt – jetzt geht es in die Optimierung. Ziel: bei lokalen Suchanfragen wie «Hauswart Zürich» oder «Hauswartung Aargau» auf Google gefunden werden und organisch neue Kunden gewinnen.</p>
-</div>
-</div>
-
-</div>
-</div>
-
 <!-- PROJEKT VERSTECKT – zum Einblenden diesen Kommentar und den schliessenden Kommentar entfernen
 <div class="md:col-span-12 bg-surface-container rounded-xl p-8 md:p-12 border border-outline-variant/20 hover:bg-surface-container-high transition-colors duration-300">
   <div class="flex flex-col md:flex-row gap-12">
@@ -407,8 +290,17 @@ cwB.addEventListener('touchend',e=>{const d=csB-e.changedTouches[0].clientX;if(M
   </div>
 </div>
 PROJEKT VERSTECKT ENDE -->
-
-</div>
+<script>
+document.querySelectorAll('[data-projekt]').forEach(function(b){
+  b.addEventListener('click',function(){
+    const p=document.getElementById(b.dataset.projekt), an=p.classList.toggle('laeuft');
+    if(p.getBoundingClientRect().top<70) p.scrollIntoView({block:'start'});
+    b.setAttribute('aria-pressed',an);
+    b.children[0].textContent=an?'vertical_align_top':'play_arrow';
+    b.children[1].textContent=an?'Zurück nach oben':'Seite durchblättern';
+  });
+});
+</script>
 </section>
 <!-- CTA Section -->
 <section class="violett text-white mt-16 py-16 md:py-24 relative overflow-hidden">
